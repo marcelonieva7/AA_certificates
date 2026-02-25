@@ -1,0 +1,86 @@
+@layer components {
+  .btn {
+    @apply px-4 py-2.5 text-sm rounded-lg transition-colors duration-150;
+
+    /* ───────────── MODIFIERS ───────────── */
+
+    &.primary {
+      @apply font-bold bg-primary text-white shadow-sm;
+
+      &:hover {
+        @apply bg-primary-dark;
+      }
+    }
+
+    &.secondary {
+      @apply font-medium text-slate-600 dark:text-slate-300;
+
+      &:hover {
+        @apply bg-slate-100 dark:bg-slate-800;
+      }
+    }
+
+    /* ───────────── DISABLED BASE ───────────── */
+
+    &:disabled {
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+
+    /* ───────────── PRIMARY DISABLED ───────────── */
+
+    &:disabled.primary {
+      background-color: color-mix(
+        in srgb,
+        var(--color-primary) 35%,
+        transparent
+      );
+      color: color-mix(
+        in srgb,
+        white 60%,
+        transparent
+      );
+      box-shadow: none;
+    }
+
+    /* ───────────── SECONDARY DISABLED ───────────── */
+
+    &:disabled.secondary {
+      background-color: color-mix(
+        in srgb,
+        var(--color-slate-200) 60%,
+        transparent
+      );
+      color: color-mix(
+        in srgb,
+        var(--color-slate-500) 60%,
+        transparent
+      );
+    }
+
+    /* Dark mode override */
+    .dark &:disabled.secondary {
+      background-color: color-mix(
+        in srgb,
+        var(--color-slate-800) 70%,
+        transparent
+      );
+      color: color-mix(
+        in srgb,
+        var(--color-slate-400) 60%,
+        transparent
+      );
+    }
+  }
+
+
+  .input-primary {
+    @layer elements {
+      @apply w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm dark:bg-slate-800 dark:border-slate-700 dark:text-white focus:ring-primary focus:border-primary transition-all
+    }
+  }
+
+  .form-error {
+    @apply text-xs text-red-500;
+  }
+}
