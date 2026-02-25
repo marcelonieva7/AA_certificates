@@ -242,7 +242,7 @@ const Flyers: React.FC = () => {
             const limit = Math.floor(listHeight / rowHeight)
 
             if (limit < visibleMembers.length) {
-                const id = toast.warning(`el numero actual de miembros ${visibleMembers.length} supera al limite del flayer ${limit}, algunos miembros no seran incluidos`, 1000000000)
+                const id = toast.warning(`el numero actual de miembros ${visibleMembers.length} supera al limite del flayer ${limit}, de generaran multiples imagenes`, 10000)
 
                 return () => toast.dismiss(id)
             }
