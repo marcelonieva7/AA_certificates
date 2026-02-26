@@ -18,7 +18,9 @@ type MemberFormProps = {
 }
 
 const WELCOME_TEXT = `Esta aplicación de código abierto fue creada para acompañar, organizar y celebrar los aniversarios de los miembros de un grupo de AA. Es una herramienta pensada para facilitar la gestión diaria y, al mismo tiempo, poner en valor cada logro y cada historia.
-Al ser un proyecto open source, cualquiera puede contribuir, adaptar o mejorar la aplicación. La idea es construir una herramienta útil, flexible y enfocada en lo más importante: reconocer el camino recorrido y fortalecer la comunidad.`
+Al ser un proyecto open source, cualquiera puede contribuir, adaptar o mejorar la aplicación. La idea es construir una herramienta útil, flexible y enfocada en lo más importante: reconocer el camino recorrido y fortalecer la comunidad.
+
+**Privacidad garantizada:** Todos los datos se almacenan exclusivamente de forma local en tu navegador. No se comparten con nadie, respetando plenamente la privacidad de los miembros de AA.`
 
 const MemberForm: React.FC<MemberFormProps> = ({ close }) => {
   const [isClosing, setClosing] = useState(false)
