@@ -23,6 +23,11 @@
 3. Reusable hooks extracted for state/logic (useMembers, useFilters)
 4. Clear separation between presentational and container components
 
-**Plans:** TBD
+**Plans:** 3 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Extract sorting logic into useMemberSort hook
+- [ ] 01-02-PLAN.md — Refactor MemberList to compound component pattern
+- [ ] 01-03-PLAN.md — Rename useMember to useMembers for consistency
 
 ---
