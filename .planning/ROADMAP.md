@@ -27,7 +27,7 @@
 
 Plans:
 - [x] 01-01-PLAN.md — Extract sorting logic into useMemberSort hook
-- [ ] 01-02-PLAN.md — Refactor MemberList to compound component pattern
-- [x] 01-03-PLAN.md — Rename useMember to useMembers for consistency
+- [x] 01-02-PLAN.md — Refactor MemberList to compound component pattern
+- [ ] 01-03-PLAN.md — Rename useMember to useMembers for consistency
 
 ---
