@@ -95,3 +95,8 @@ export const useMembers = ({ lazy = false }: Props = {}) => {
     addManyMembers
   };
 }
+
+/**
+ * @deprecated Use useMembers instead. This alias is provided for backward compatibility.
+ */
+export const useMember = useMembers;
