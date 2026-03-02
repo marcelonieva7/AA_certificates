@@ -6,23 +6,22 @@
 
 ## Phases
 
-- [ ] **Phase 1: Performance Foundation** - Pagination, virtualization, and IndexedDB optimization
+- [ ] **Phase 1: Architecture Refactoring** - Restructure components, introduce compound patterns, improve reusability
 
 ## Phase Details
 
-### Phase 1: Performance Foundation
+### Phase 1: Architecture Refactoring
 
-**Goal:** Member list handles 1000+ records without performance degradation
+**Goal:** Restructure React components with compound patterns, improve reusability, and establish clear component boundaries
 
 **Depends on:** Nothing (first phase)
 
-**Requirements:** PERF-01, PERF-02, PERF-03
-
 **Success Criteria** (what must be TRUE):
 
-1. User can select page size (25/50/100) and navigate through paginated member list
-2. Member list renders smoothly with 1000+ records using virtualized scrolling
-3. Filtering and sorting queries complete in under 200ms using IndexedDB indexes
+1. Components follow compound pattern where applicable (e.g., MemberList.Table, MemberList.Row)
+2. Each component has single, clear responsibility
+3. Reusable hooks extracted for state/logic (useMembers, useFilters)
+4. Clear separation between presentational and container components
 
 **Plans:** TBD
 
