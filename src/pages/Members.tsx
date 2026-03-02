@@ -109,8 +109,6 @@ const Members: React.FC = () => {
 
             <MemberList
                 processedMembers={filteredMembers}
-                setSortConfig={filtersActions.setSortConfig}
-                sortConfig={filters.sortConfig}
                 membersActions={membersActions}
                 handleGenerateCertificate={handleGenerateCertificate}
             />

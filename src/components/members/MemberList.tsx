@@ -1,40 +1,30 @@
 import { AnimatePresence, motion } from 'motion/react';
 
 import { MemberSave } from '@/components/members/MemberSave';
+import { useMemberSort } from '@/hooks/members/useMemberSort';
 import { useModal } from '@/hooks/useModal';
 import { useToast } from '@/hooks/useToast';
 import { formatDisplayDate } from '@/utils';
 
 import type { Member } from '@/types';
-import type { SortMembersConfig } from '@/types/members';
 
 type MemberListProps = {
   membersActions: {
     updateMember: (member: Member) => Promise<void>;
     deleteMember: (id: number) => Promise<void>;
   }
-  sortConfig: SortMembersConfig;
-  setSortConfig: (config: SortMembersConfig) => void
   processedMembers: Member[]
   handleGenerateCertificate: (memberId: number) => void
 }
 
 export const MemberList: React.FC<MemberListProps> = ({
   membersActions,
-  sortConfig,
-  setSortConfig,
   processedMembers,
   handleGenerateCertificate
 }) => {
   const toast = useToast()
   const modal = useModal()
-
-  const getSortIcon = (key: string) => {
-    if (sortConfig?.key !== key) return <span className="material-symbols-outlined text-[16px] text-slate-300 opacity-0 group-hover:opacity-100">unfold_more</span>;
-    return sortConfig.direction === 'asc'
-      ? <span className="material-symbols-outlined text-[16px] text-primary">arrow_upward</span>
-      : <span className="material-symbols-outlined text-[16px] text-primary">arrow_downward</span>;
-  };
+  const { handleSort, getSortIcon } = useMemberSort()
 
   const handleOpenEdit = (member: Member) => {
     modal.open({
@@ -70,15 +60,6 @@ export const MemberList: React.FC<MemberListProps> = ({
 
   const getInitials = (name: string) => {
     return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-  };
-
-  // Sorting Logic
-  const handleSort = (key: string) => {
-    let direction: 'asc' | 'desc' = 'asc';
-    if (sortConfig && sortConfig.key === key && sortConfig.direction === 'asc') {
-      direction = 'desc';
-    }
-    setSortConfig({ key, direction });
   };
 
   const membersListVariants = {
