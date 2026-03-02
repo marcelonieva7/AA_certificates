@@ -9,7 +9,7 @@ type Props = {
   lazy?: boolean
 }
 
-export const useMember = ({ lazy = false }: Props = {}) => {
+export const useMembers = ({ lazy = false }: Props = {}) => {
   const [members, setMembers] = useState<Member[]>([]);
   const [currentMember, setCurrentMember] = useState<Member | null>(null);
   const [loading, setLoading] = useState(false);
