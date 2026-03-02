@@ -6,7 +6,7 @@ import { MemberList } from '@/components/members/MemberList';
 import { MemberSave } from '@/components/members/MemberSave';
 import { MembersFilter } from '@/components/members/MembersFilter';
 import { useFilteredMembers } from '@/hooks/members/useFilteredMembers';
-import { useMember } from '@/hooks/members/useMembers';
+import { useMembers } from '@/hooks/members/useMembers';
 import { useMembersFilters } from '@/hooks/members/useMembersFilters';
 import { useModal } from '@/hooks/useModal';
 
@@ -15,7 +15,7 @@ import type { MemberLocationState } from '@/types/members';
 const Members: React.FC = () => {
     const navigate = useNavigate();
     const { state: locationState }: Location<MemberLocationState> = useLocation()
-    const { members, loading, error, ...membersActions } = useMember()
+    const { members, loading, error, ...membersActions } = useMembers()
     const { filters, ...filtersActions } = useMembersFilters();
     const filteredMembers = useFilteredMembers(members, filters)
     const modal = useModal()
