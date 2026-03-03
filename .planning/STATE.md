@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Testing
-status: roadmap_defined
-last_updated: "2026-03-03T12:00:00.000Z"
-progress:
-  total_phases: 4
-  completed_phases: 1
-  total_plans: 4
-  completed_plans: 4
+  status: in_progress
+  last_updated: "2026-03-03T22:58:00.000Z"
+  progress:
+    total_phases: 4
+    completed_phases: 1
+    total_plans: 4
+    completed_plans: 2
 ---
 
 # Project State
@@ -23,9 +23,9 @@ See: `.planning/PROJECT.md` (updated 2026-03-03)
 ## Current Position
 
 Phase: 02-testing-infrastructure
-Plan: 01 (of 4)
-Status: In progress - completed plan 01
-Last activity: 2026-03-03 22:51 — Completed testing infrastructure setup
+Plan: 03 (of 4)
+Status: In progress - completed plans 01, 02, 03
+Last activity: 2026-03-03 22:58 — Completed MemberList and MembersFilter component tests
 
 ---
 
@@ -37,12 +37,16 @@ Last activity: 2026-03-03 22:51 — Completed testing infrastructure setup
 - Sorting logic extracted to useMemberSort hook
 - Clear component boundaries established
 
-**Phase 2 (In Progress - 1/4 plans):**
+**Phase 2 (In Progress - 3/4 plans):**
 - Infrastructure completed: Vitest 4.0.18 configured with jsdom
 - Test utilities created: renderWithProviders, mockMembers
 - Coverage configured: v8 provider with text/json/html reporters
 - Three test scripts: test, test:ui, test:coverage
-- Next: Member component tests (02-02)
+- MemberForm tests created (02-02) with pre-existing failures
+- MemberList tests created (02-03) - 4 tests passing
+- MembersFilter tests created (02-03) - 4 tests passing
+- Hook mocks established for useModal, useMemberSort, useFilteredMembers
+- Next: Hook tests (02-04)
 
 ---
 
@@ -74,7 +78,7 @@ None identified.
 
 ## Session Continuity
 
-Last session: 2026-03-03 22:51
-Completed: Testing infrastructure setup - Vitest configured with jsdom, test utilities created
-Next action: Execute next plan in Phase 02 (member component tests)
+Last session: 2026-03-03 22:58
+Completed: MemberList and MembersFilter component tests with hook mocks
+Next action: Execute next plan in Phase 02 (hook tests 02-04)
 Resume file: None
