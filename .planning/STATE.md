@@ -2,37 +2,79 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Testing
-status: defining_requirements
-last_updated: "2026-03-03T06:00:00.000Z"
+status: roadmap_defined
+last_updated: "2026-03-03T12:00:00.000Z"
 progress:
-  total_phases: 0
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
+  total_phases: 4
+  completed_phases: 1
+  total_plans: 4
+  completed_plans: 4
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-03-02)
+See: `.planning/PROJECT.md` (updated 2026-03-03)
 
 **Core value:** A simple, offline-capable admin dashboard for managing member records and generating printable certificates and promotional materials.
-**Current focus:** v1.1 Testing - defining requirements
+**Current focus:** v1.1 Testing - creating comprehensive test suite with Vitest
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-03-03 — Milestone v1.1 started
+Phase: 02-testing-infrastructure
+Plan: 01 (of 4)
+Status: In progress - completed plan 01
+Last activity: 2026-03-03 22:51 — Completed testing infrastructure setup
 
-Progress: [██████████] 0%
+---
+
+## Performance Metrics
+
+**Phase 1 (Complete):**
+- 4/4 plans executed successfully
+- Architecture refactored with compound patterns
+- Sorting logic extracted to useMemberSort hook
+- Clear component boundaries established
+
+**Phase 2 (In Progress - 1/4 plans):**
+- Infrastructure completed: Vitest 4.0.18 configured with jsdom
+- Test utilities created: renderWithProviders, mockMembers
+- Coverage configured: v8 provider with text/json/html reporters
+- Three test scripts: test, test:ui, test:coverage
+- Next: Member component tests (02-02)
+
+---
+
+## Accumulated Context
+
+### Key Decisions from Phase 1
+
+1. **Compound Component Pattern**: MemberList refactored to use compound pattern (MemberList.Table, MemberList.Row) for better composition
+2. **Hook Extraction**: Sorting logic moved to useMemberSort hook for reusability
+3. **Naming Convention**: Renamed useMember to useMembers for clarity (plural indicates collection)
+
+### Testing Strategy for v1.1
+
+1. **Infrastructure First**: Phase 2 sets up Vitest and mocks before writing component tests
+2. **Vertical Testing**: Test complete features (member components and their hooks) together
+3. **Shared Components**: Phase 3 tests dumb components and utility hooks separately
+4. **Integration Validation**: Phase 4 validates coverage and critical user workflows
+
+### Hook Test Organization
+
+- **Member Hooks** (Phase 3): useMembers, useMemberSort, useMembersFilters, useFilteredMembers
+- **General Hooks** (Phase 3): useThemeColor, useDB, useModal, useToast, useDarkMode, useSettings
+
+### Current Blocking Points
+
+None identified.
 
 ---
 
 ## Session Continuity
 
-Last session: 2026-03-03
-Stopped at: Completed 01-04 plan - sorting gap closure
+Last session: 2026-03-03 22:51
+Completed: Testing infrastructure setup - Vitest configured with jsdom, test utilities created
+Next action: Execute next plan in Phase 02 (member component tests)
 Resume file: None
