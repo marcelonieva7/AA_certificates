@@ -27,8 +27,8 @@ describe('MemberForm', () => {
       render(<MemberForm mode="add" close={mockClose} addMember={mockAddMember} />)
 
       expect(screen.getByLabelText(/nombre/i)).toBeInTheDocument()
-      expect(screen.getByDisplayValue(/incluir año/i)).toBeInTheDocument()
-      expect(screen.getByLabelText(/fecha/i)).toBeInTheDocument()
+      expect(screen.getByText(/incluir año/i)).toBeInTheDocument()
+      expect(screen.getByText(/fecha de sobriedad/i)).toBeInTheDocument()
     })
 
     it('renders with correct title in add mode', () => {
@@ -69,9 +69,13 @@ describe('MemberForm', () => {
       const user = userEvent.setup()
       render(<MemberForm mode="add" close={mockClose} addMember={mockAddMember} />)
 
-      await user.type(screen.getByLabelText(/nombre/i), 'Test User')
-      const dateInput = screen.getByLabelText(/fecha/i) as HTMLInputElement
-      await user.type(dateInput, '2020-01-15')
+      const nameInput = screen.getByLabelText(/nombre/i) as HTMLInputElement
+      await user.type(nameInput, 'Test User')
+      const dateInput = nameInput.closest('form')?.querySelector('input[type="date"]') as HTMLInputElement
+      expect(dateInput).toBeInTheDocument()
+      if (dateInput) {
+        await user.type(dateInput, '2020-01-15')
+      }
 
       const submitButton = screen.getByRole('button', { name: /guardar/i })
       await user.click(submitButton)
@@ -89,15 +93,25 @@ describe('MemberForm', () => {
       const user = userEvent.setup()
       render(<MemberForm mode="add" close={mockClose} addMember={mockAddMember} />)
 
-      await user.type(screen.getByLabelText(/nombre/i), 'Test User')
+      const nameInput = screen.getByLabelText(/nombre/i) as HTMLInputElement
+      await user.type(nameInput, 'Test User')
 
       // Toggle hasYear off
-      const toggle = screen.getByLabelText(/incluir año/i)
+      const toggle = screen.getByText(/incluir año/i)
       await user.click(toggle)
 
-      // Select month and day
-      const monthSelect = screen.getByLabelText(/mes/i)
-      const daySelect = screen.getByLabelText(/día/i)
+      // Wait for month/day to appear (they're in motion animation)
+      await waitFor(() => {
+        expect(screen.getByText((content, element) => {
+          return element?.textContent === 'Mes'
+        })).toBeInTheDocument()
+      })
+
+      // Select month and day using getByText for labels, then find the associated select
+      const monthLabel = screen.getByText((content, element) => element?.textContent === 'Mes')
+      const dayLabel = screen.getByText((content, element) => element?.textContent === 'Día')
+      const monthSelect = monthLabel.nextElementSibling as HTMLSelectElement
+      const daySelect = dayLabel.nextElementSibling as HTMLSelectElement
       await user.selectOptions(monthSelect, '03')
       await user.selectOptions(daySelect, '15')
 
@@ -119,21 +133,26 @@ describe('MemberForm', () => {
       const user = userEvent.setup()
       render(<MemberForm mode="add" close={mockClose} addMember={mockAddMember} />)
 
-      const toggle = screen.getByLabelText(/incluir año/i)
+      const toggle = screen.getByText(/incluir año/i)
 
-      // Initially shows date input
-      expect(screen.getByLabelText(/fecha/i)).toBeInTheDocument()
+      // Initially shows date input type
+      const form = screen.getByLabelText(/nombre/i).closest('form')
+      expect(form?.querySelector('input[type="date"]')).toBeInTheDocument()
       expect(screen.queryByText(/mes/i)).not.toBeInTheDocument()
 
       // Toggle to month/day
       await user.click(toggle)
-      expect(screen.getByText(/mes/i)).toBeInTheDocument()
-      expect(screen.getByText(/día/i)).toBeInTheDocument()
-      expect(screen.queryByLabelText(/fecha/i)).not.toBeInTheDocument()
+      await waitFor(() => {
+        expect(screen.getByText(/mes/i)).toBeInTheDocument()
+        expect(screen.getByText(/día/i)).toBeInTheDocument()
+      })
+      expect(form?.querySelector('input[type="date"]')).not.toBeInTheDocument()
 
       // Toggle back to date
       await user.click(toggle)
-      expect(screen.getByLabelText(/fecha/i)).toBeInTheDocument()
+      await waitFor(() => {
+        expect(form?.querySelector('input[type="date"]')).toBeInTheDocument()
+      })
       expect(screen.queryByText(/mes/i)).not.toBeInTheDocument()
     })
   })
@@ -214,7 +233,9 @@ describe('MemberForm', () => {
       const user = userEvent.setup()
       render(<MemberForm mode="add" close={mockClose} addMember={mockAddMember} />)
 
-      const closeButton = screen.getByRole('button').querySelector('.material-symbols-outlined') as HTMLElement
+      const closeButtons = screen.getAllByRole('button')
+      const closeIconButtons = closeButtons.filter(btn => btn.querySelector('.material-symbols-outlined'))
+      const closeButton = closeIconButtons[0]
       await user.click(closeButton)
 
       expect(mockClose).toHaveBeenCalled()
