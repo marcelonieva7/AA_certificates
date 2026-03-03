@@ -1,5 +1,5 @@
 ---
-status: complete
+status: diagnosed
 phase: 01-architecture-refactoring
 source: 01-01-SUMMARY.md, 01-02-SUMMARY.md, 01-03-SUMMARY.md
 started: 2026-03-03T02:28:00Z
@@ -45,7 +45,13 @@ skipped: 0
   reason: "User reported: sorting by name or date not work"
   severity: major
   test: 3
-  root_cause: ""
-  artifacts: []
-  missing: []
+  root_cause: "useMemberSort hook only manages UI state (sort icons), but doesn't communicate with filters.sortConfig in parent. The handleSort function updates local hook state but never updates filters.sortConfig that useFilteredMembers uses to actually sort data."
+  artifacts:
+    - path: "src/components/members/MemberList.tsx"
+      issue: "handleSort from useMemberSort updates local state only, not filters.sortConfig"
+    - path: "src/pages/Members.tsx"
+      issue: "filters from useMembersFilters not connected to MemberList sorting"
+  missing:
+    - "Connect useMemberSort handleSort to update filters.sortConfig in parent"
+    - "Or pass setSortConfig from parent to update filter state"
   debug_session: ""
