@@ -111,6 +111,7 @@ const Members: React.FC = () => {
                 processedMembers={filteredMembers}
                 membersActions={membersActions}
                 handleGenerateCertificate={handleGenerateCertificate}
+                onSortChange={filtersActions.setSortConfig}
             />
         </div>
     );
