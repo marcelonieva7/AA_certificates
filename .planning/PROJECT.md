@@ -22,7 +22,7 @@ A simple, offline-capable admin dashboard for managing member records and genera
 
 ### Active
 
-(None yet — user to define)
+- [ ] Comprehensive test suite with Vitest (unit + integration)
 
 ### Out of Scope
 
@@ -41,6 +41,18 @@ A simple, offline-capable admin dashboard for managing member records and genera
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | IndexedDB over server | Offline-first, no backend needed | — Pending |
+---
+
+## Current Milestone: v1.1 Testing
+
+**Goal:** Create comprehensive unit and integration tests for the existing admin panel using Vitest
+
+**Target features:**
+- Unit tests for components
+- Unit tests for hooks
+- Unit tests for utilities
+- Integration tests for key user flows
 
 ---
-*Last updated: 2026-03-02 after initialization*
+
+*Last updated: 2026-03-03 after starting v1.1 milestone*
