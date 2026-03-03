@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 
 import { MemberSave } from '@/components/members/MemberSave';
@@ -20,6 +21,7 @@ type MemberListProps = {
   }
   processedMembers: Member[]
   handleGenerateCertificate: (memberId: number) => void
+  onSortChange?: (config: SortMembersConfig) => void;
 }
 
 // ============================================================================
@@ -276,11 +278,20 @@ interface MemberListComponent extends React.FC<MemberListProps> {
 export const MemberList: MemberListComponent = ({
   membersActions,
   processedMembers,
-  handleGenerateCertificate
+  handleGenerateCertificate,
+  onSortChange
 }) => {
   const toast = useToast()
   const modal = useModal()
   const { handleSort, getSortIcon, sortConfig: tableSortConfig } = useMemberSort()
+
+  // Wrap handleSort to also call onSortChange for filter state update
+  const handleSortWithFilterUpdate = useCallback((key: string) => {
+    handleSort(key);
+    // Determine the new sort direction based on current state
+    const direction = tableSortConfig?.key === key && tableSortConfig.direction === 'asc' ? 'desc' : 'asc';
+    onSortChange?.({ key, direction });
+  }, [handleSort, tableSortConfig, onSortChange]);
 
   const handleOpenEdit = (member: Member) => {
     modal.open({
@@ -392,7 +403,7 @@ export const MemberList: MemberListComponent = ({
             <Table
               processedMembers={processedMembers}
               sortConfig={tableSortConfig}
-              handleSort={handleSort}
+              handleSort={handleSortWithFilterUpdate}
               getSortIcon={getSortIcon}
               onGenerateCertificate={handleGenerateCertificate}
               onOpenEdit={handleOpenEdit}
