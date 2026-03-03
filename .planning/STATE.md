@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Testing
   status: in_progress
-  last_updated: "2026-03-03T22:58:00.000Z"
+  last_updated: "2026-03-03T23:50:00.000Z"
   progress:
     total_phases: 4
     completed_phases: 1
     total_plans: 4
-    completed_plans: 2
+    completed_plans: 4
 ---
 
 # Project State
@@ -23,9 +23,9 @@ See: `.planning/PROJECT.md` (updated 2026-03-03)
 ## Current Position
 
 Phase: 02-testing-infrastructure
-Plan: 04 (of 4)
-Status: In progress - completed plans 01, 02, 03
-Last activity: 2026-03-03 23:05 — Completed MemberForm and MemberSave tests from plan 02-02
+Plan: Complete (4/4 plans)
+Status: Phase complete - all member components have test coverage
+Last activity: 2026-03-03 23:50 — Completed MemberCalendar tests (12 tests) from plan 02-04
 
 ---
 
@@ -37,12 +37,12 @@ Last activity: 2026-03-03 23:05 — Completed MemberForm and MemberSave tests fr
 - Sorting logic extracted to useMemberSort hook
 - Clear component boundaries established
 
-**Phase 2 (In Progress - 3/4 plans):**
+**Phase 2 (Complete):**
 - 02-01: Testing Infrastructure - Vitest configured with jsdom (3 min)
 - 02-02: Member Save Flow tests - MemberForm (12 tests), MemberSave (6 tests) (10 min)
-- 02-03: Member List & Filtering tests - Component tests created
-- 02-04: Next plan - Hook tests
-- Total: 26 member component tests passing
+- 02-03: Member List & Filtering tests - MemberList (4 tests), MembersFilter (4 tests) (8 min)
+- 02-04: Member Calendar tests - MemberCalendar (12 tests) (10 min)
+- Total: 38 member component tests passing across 5 test files
 - Hook mocks created: useToast, useDB, useModal, useMemberSort, useFilteredMembers
 
 ---
@@ -60,6 +60,8 @@ Last activity: 2026-03-03 23:05 — Completed MemberForm and MemberSave tests fr
 1. **Hook Testing Deferred**: Focus on component tests with mocked hooks, defer dedicated hook tests to Phase 3
 2. **Motion Animation Handling**: Use waitFor and text matcher functions for elements wrapped in motion divs
 3. **Query Selector Pattern**: Use querySelector for form inputs without labels (date input inside motion.div)
+4. **Avoid Fake Timers**: Use dynamic date matching to prevent test timeouts from fake timer interference with async operations
+5. **Date-dependent Testing**: Create test data with current month/dates for stable, non-flaky tests
 
 ### Testing Strategy for v1.1
 
@@ -81,7 +83,7 @@ None identified.
 
 ## Session Continuity
 
-Last session: 2026-03-03 23:05
-Completed: MemberForm and MemberSave tests (18 tests) with motion animation handling
-Next action: Execute plan 02-04 (hook tests) or proceed to Phase 3
+Last session: 2026-03-03 23:50
+Completed: MemberCalendar tests (12 tests) - Phase 2 testing infrastructure complete
+Next action: Proceed to Phase 3 - Shared Components Testing (dumb components and utility hooks)
 Resume file: None
