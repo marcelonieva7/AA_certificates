@@ -1,20 +1,26 @@
 # Roadmap: Admin Panel
 
-**Created:** 2002-03-02
+**Created:** 2026-03-02
+**Updated:** 2026-03-03
 **Depth:** Standard
-**Total Phases:** 2
+**Total Phases:** 4
 
 ## Phases
 
 - [x] **Phase 1: Architecture Refactoring** - Restructure components, introduce compound patterns, improve reusability (COMPLETED)
+- [ ] **Phase 2: Testing Infrastructure & Member Components** - Set up Vitest, test member management components
+- [ ] **Phase 3: Shared Components & Hooks** - Test layout, UI components, and shared hooks
+- [ ] **Phase 4: Coverage & Integration Tests** - Validate coverage thresholds and end-to-end user flows
 
 ## Phase Details
 
-### Phase 1: Architecture Refactoring
+### Phase 1: Architecture Refactoring (COMPLETED)
 
 **Goal:** Restructure React components with compound patterns, improve reusability, and establish clear component boundaries
 
 **Depends on:** Nothing (first phase)
+
+**Requirements:** PERF-01, PERF-02, PERF-03, EXPT-01, EXPT-02, BULK-01, BULK-02, BULK-03, BULK-04, CERT-01, CERT-02, CERT-03, STAT-01, STAT-02, STAT-03
 
 **Success Criteria** (what must be TRUE):
 
@@ -23,7 +29,7 @@
 3. Reusable hooks extracted for state/logic (useMembers, useFilters)
 4. Clear separation between presentational and container components
 
-**Plans:** 4/4 plans (4 completed)
+**Plans:** 4/4 Complete
 
 Plans:
 - [x] 01-01-PLAN.md — Extract sorting logic into useMemberSort hook
@@ -32,3 +38,75 @@ Plans:
 - [x] 01-04-PLAN.md — Fix sorting by connecting MemberList to filter state (gap closure)
 
 ---
+
+### Phase 2: Testing Infrastructure & Member Components
+
+**Goal:** Set up Vitest testing framework with React Testing Library and create comprehensive tests for member management components
+
+**Depends on:** Phase 1
+
+**Requirements:** TEST-01, TEST-02, TEST-03, CMPT-01, CMPT-02, CMPT-03, CMPT-04, CMPT-05
+
+**Success Criteria** (what must be TRUE):
+
+1. User can run `pnpm test` and all tests pass successfully
+2. Test infrastructure includes configured Vitest, React Testing Library, and database mocks
+3. All member-related components have passing unit tests (MemberForm, MemberList, etc.)
+4. Tests validate component rendering, user interactions, and edge cases
+
+**Plans:** 4 Plans
+
+Plans:
+- [ ] 02-01-PLAN.md — Set up Vitest, React Testing Library, and test utilities
+- [ ] 02-02-PLAN.md — Test MemberForm and MemberSave components
+- [ ] 02-03-PLAN.md — Test MemberList and MembersFilter components
+- [ ] 02-04-PLAN.md — Test MemberCalendar component
+
+---
+
+### Phase 3: Shared Components & Hooks
+
+**Goal:** Test shared UI components (layout, modals, toasts) and application-wide hooks (theme, database, settings)
+
+**Depends on:** Phase 2
+
+**Requirements:** CMPT-06, CMPT-07, CMPT-08, CMPT-09, CMPT-10, CMPT-11, HOOK-01, HOOK-02, HOOK-03, HOOK-04, HOOK-05, HOOK-06, HOOK-07, HOOK-08, HOOK-09, HOOK-10
+
+**Success Criteria** (what must be TRUE):
+
+1. All shared UI components (Layout, Modal, Toast, Toggle) have passing tests
+2. Member hooks (useMembers, useMemberSort, useFilteredMembers) validate all operations
+3. General hooks (useDB, useThemeColor, useModal, useToast, useDarkMode, useSettings) have passing tests
+4. Hook tests cover state mutations, side effects, and error handling
+
+**Plans:** TBD
+
+---
+
+### Phase 4: Coverage & Integration Tests
+
+**Goal:** Validate test coverage thresholds and create integration tests for critical user workflows
+
+**Depends on:** Phase 3
+
+**Requirements:** TEST-04, INTE-01, INTE-02, INTE-03, INTE-04
+
+**Success Criteria** (what must be TRUE):
+
+1. Code coverage exceeds 80% threshold across all modules
+2. Integration tests validate member CRUD end-to-end workflow
+3. Integration tests validate filtering and search functionality
+4. Integration tests validate certificate generation and PDF preview
+
+**Plans:** TBD
+
+---
+
+## Progress Table
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Architecture Refactoring | 4/4 | Complete | 2026-03-03 |
+| 2. Testing Infrastructure & Member Components | 0/4 | Planned | - |
+| 3. Shared Components & Hooks | 0/0 | Not started | - |
+| 4. Coverage & Integration Tests | 0/0 | Not started | - |
