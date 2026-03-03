@@ -50,10 +50,10 @@ Comprehensive test suite for v1.0 features. Tests ensure code quality and preven
 
 ### Member Component Tests
 
-- [ ] **CMPT-01**: MemberForm renders correctly and validates inputs
+- [x] **CMPT-01**: MemberForm renders correctly and validates inputs
 - [x] **CMPT-02**: MemberList displays members and handles empty state
 - [x] **CMPT-03**: MembersFilter applies filters to member list
-- [ ] **CMPT-04**: MemberSave handles form submission success and errors
+- [x] **CMPT-04**: MemberSave handles form submission success and errors
 - [ ] **CMPT-05**: MemberCalendar displays member birthdays/events
 
 ### Layout & UI Component Tests
@@ -152,10 +152,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TEST-02 | Phase 2 | Complete |
 | TEST-03 | Phase 2 | Complete |
 | TEST-04 | Phase 4 | Pending |
-| CMPT-01 | Phase 2 | Pending |
+| CMPT-01 | Phase 2 | Complete |
 | CMPT-02 | Phase 2 | Complete |
 | CMPT-03 | Phase 2 | Complete |
-| CMPT-04 | Phase 2 | Pending |
+| CMPT-04 | Phase 2 | Complete |
 | CMPT-05 | Phase 2 | Pending |
 | CMPT-06 | Phase 3 | Pending |
 | CMPT-07 | Phase 3 | Pending |
