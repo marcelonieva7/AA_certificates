@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-07T04:30:20.019Z"
+last_updated: "2026-03-07T06:04:00Z"
 progress:
   total_phases: 3
   completed_phases: 3
-  total_plans: 12
-  completed_plans: 12
+  total_plans: 14
+  completed_plans: 14
 ---
 
 # Project State
@@ -23,9 +23,9 @@ See: `.planning/PROJECT.md` (updated 2026-03-03)
 ## Current Position
 
 Phase: 03-shared-components-hooks
-Status: In Progress - Executed plan 03-06 (Documentation correction)
-Last activity: 2026-03-07 - Completed 03-06: Corrected test count documentation in 03-03-SUMMARY.md (82 tests total: useMembers 13, useMemberSort 18, useMembersFilters 25, useFilteredMembers 26)
-Next action: Continue with remaining Phase 3 plans (shared components and hooks tests)
+Status: In Progress - Executed plan 03-05 (Toast act() wrapping)
+Last activity: 2026-03-07 - Completed 03-05: Wrapped 8 Toast button clicks with act() to eliminate React warnings
+Next action: Continue with remaining Phase 3 plans (shared components and hooks tests - 03-06 already complete)
 
 ---
 
@@ -50,6 +50,7 @@ Next action: Continue with remaining Phase 3 plans (shared components and hooks 
 - 03-02: Shared UI components tests - Modal (7 tests), Toast (9 tests), Toggle (14 tests), FormError (11 tests) (6 min)
 - 03-03: Member hooks tests - useMembers (13 tests), useMemberSort (18 tests), useMembersFilters (25 tests), useFilteredMembers (26 tests) (10 min)
 - 03-04: General application hooks tests - useThemeColor (12 tests), useDarkMode (21 tests), useDB (6 tests), useModal (10 tests), useToast (17 tests), useSettings (14 tests) (35 min)
+- 03-05: Toast act() wrapping - Wrapped 8 button clicks with act() to eliminate React warnings (11 min)
 - 03-06: Documentation correction - Corrected test counts in 03-03-SUMMARY.md to match actual implementation (10 min)
 - Total: 254 tests (92 component + 162 hooks)
 
@@ -80,6 +81,7 @@ Next action: Continue with remaining Phase 3 plans (shared components and hooks 
 2. **renderHook Pattern**: Test hooks in isolation with custom wrapper providers
 3. **Async State Testing**: Use waitFor from React Testing Library for async state updates in hooks
 4. **Behavior over Implementation**: Focus on behavior testing (state changes, function calls) over implementation details
+5. **act() Wrapping Requirement**: All user interactions that trigger synchronous React state updates must be wrapped in act() to batch updates properly and eliminate warnings
 
 ### Testing Strategy for v1.1
 
@@ -106,10 +108,11 @@ None identified.
 | 1 | Create professional bilingual README documentation | 2026-03-04 | dbd0e9c | [1-crear-un-readme-profecional-para-la-appl](./quick/1-crear-un-readme-profecional-para-la-appl/) |
 
 ---
+| Phase 03-shared-components-hooks P05 | 11 min | 1 tasks | 1 files |
 
 ## Session Continuity
 
-Last session: 2026-03-07 06:01
-Completed: 03-06 - Documentation correction (82 tests: useMembers 13, useMemberSort 18, useMembersFilters 25, useFilteredMembers 26)
-Next action: Continue with remaining Phase 3 plans (shared components and hooks tests)
+Last session: 2026-03-07 06:04
+Completed: 03-05 - Toast act() wrapping (8 button clicks wrapped with act(), no React warnings)
+Next action: Continue with remaining Phase 3 plans (all 6 plans complete: 03-01 through 03-06)
 Resume file: None
