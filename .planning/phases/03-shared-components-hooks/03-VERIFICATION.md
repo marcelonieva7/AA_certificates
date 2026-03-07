@@ -1,13 +1,15 @@
 ---
 phase: 03-shared-components-hooks
-verified: 2026-03-07T04:15:00Z
+verified: 2026-03-07T06:22:00Z
 status: passed
 score: 16/16 requirements verified
 re_verification:
   previous_status: passed
-  previous_score: 4/4
-  previous_verified: 2026-03-07T03:50:00Z
-  gaps_closed: []
+  previous_score: 16/16 requirements verified
+  previous_verified: 2026-03-07T04:15:00Z
+  gaps_closed:
+    - "Toast component tests run without React warnings due to act() wrapping"
+    - "Documentation in 03-03-SUMMARY.md now accurately reflects actual test counts"
   gaps_remaining: []
   regressions: []
 gaps: []
@@ -16,15 +18,14 @@ human_verification: []
 
 # Phase 03: Shared Components & Hooks Verification Report
 
-**Phase Goal:** Build comprehensive test coverage for shared components and hooks
+**Phase Goal:** Test shared UI components (layout, modals, toasts) and application-wide hooks (theme, database, settings)
 
-**Verified:** 2026-03-07T04:15:00Z
-
-**Status:** ✅ PASSED
+**Verified:** 2026-03-07T06:22:00Z
+**Status:** ✅ **PASSED**
 
 **Score:** 16/16 requirements verified
 
-**Re-verification:** Yes — Confirming previous verification, all findings still accurate
+**Re-verification:** Yes — After gap closure plans 03-05 and 03-06
 
 ---
 
@@ -38,8 +39,10 @@ human_verification: []
 | 2   | Member hooks validate all operations | ✅ VERIFIED | useMembers (13), useMemberSort (18), useMembersFilters (25), useFilteredMembers (26) = 82 tests passing |
 | 3   | General hooks have passing tests | ✅ VERIFIED | useThemeColor (12), useDarkMode (21), useDB (6), useModal (10), useToast (17), useSettings (14) = 80 tests passing |
 | 4   | Hook tests cover state mutations, side effects, and error handling | ✅ VERIFIED | All hooks tested with async operations, loading states, error scenarios, and memoization |
+| 5   | Toast component tests run without React warnings | ✅ VERIFIED | 8 button clicks wrapped in act(), 0 Toast-specific warnings in stderr |
+| 6   | Documentation accurately reflects actual implementation | ✅ VERIFIED | 03-03-SUMMARY.md corrected: 13+18+25+26=82 tests (verified via grep) |
 
-**Score:** 4/4 truths verified
+**Score:** 6/6 truths verified (includes gap closure truths)
 
 ---
 
@@ -52,7 +55,7 @@ human_verification: []
 | `tests/components/Layout.test.tsx` | Layout navigation and content rendering | ✅ VERIFIED | 96 lines, 5 tests passing |
 | `tests/components/Sidebar.test.tsx` | Navigation links, active route highlighting | ✅ VERIFIED | 144 lines, 8 tests passing |
 | `tests/components/ui/Modal.test.tsx` | Open/close, content rendering, custom confirm | ✅ VERIFIED | 172 lines, 7 tests passing |
-| `tests/components/ui/Toast.test.tsx` | All toast types, dismiss, accessibility | ✅ VERIFIED | 185 lines, 9 tests passing |
+| `tests/components/ui/Toast.test.tsx` | All toast types, dismiss, accessibility, **no React warnings** | ✅ VERIFIED | 185 lines, 9 tests passing, **8 button clicks wrapped in act()** |
 | `tests/components/ui/Toggle.test.tsx` | States, onChange, sizes, disabled | ✅ VERIFIED | 125 lines, 14 tests passing |
 | `tests/components/ui/FormError.test.tsx` | Error display, types, empty message | ✅ VERIFIED | 162 lines, 11 tests passing |
 
@@ -62,9 +65,9 @@ human_verification: []
 
 | Artifact | Expected | Status | Details |
 | -------- | -------- | ------ | ------- |
-| `tests/hooks/members/useMembers.test.ts` | CRUD operations, loading, errors | ✅ VERIFIED | 337 lines, 13 tests passing |
-| `tests/hooks/members/useMemberSort.test.ts` | Sorting logic, icons, state | ✅ VERIFIED | 198 lines, 18 tests passing |
-| `tests/hooks/members/useMembersFilters.test.ts` | Filter state management | ✅ VERIFIED | 344 lines, 25 tests passing |
+| `tests/hooks/members/useMembers.test.ts` | CRUD operations, loading, errors | ✅ VERIFIED | 337 lines, **13 tests passing** |
+| `tests/hooks/members/useMemberSort.test.ts` | Sorting logic, icons, state | ✅ VERIFIED | 198 lines, **18 tests passing** |
+| `tests/hooks/members/useMembersFilters.test.ts` | Filter state management | ✅ VERIFIED | 344 lines, **25 tests passing** |
 | `tests/hooks/members/useFilteredMembers.test.ts` | Combined filtering/sorting | ✅ VERIFIED | 458 lines, 26 tests passing |
 
 **Total member hook tests:** 1,337 lines, 82 tests passing
@@ -104,8 +107,8 @@ All test files properly import and test their corresponding components/hooks:
 | ---- | --- | --- | ------ | ------- |
 | `tests/components/Layout.test.tsx` | `src/components/Layout.tsx` | component rendering | ✅ WIRED | Imports Layout, tests rendering |
 | `tests/components/Sidebar.test.tsx` | `src/components/Sidebar.tsx` | component rendering | ✅ WIRED | Imports Sidebar, tests navigation |
-| `tests/components/ui/Modal.test.tsx` | `src/components/ui/Modal.tsx` | component rendering | ✅ WIRED | Imports Modal, tests open/close |
-| `tests/components/ui/Toast.test.tsx` | `src/components/ui/Toast.tsx` | component rendering | ✅ WIRED | Imports Toast, tests notifications |
+| `tests/components/ui/Modal.test.tsx` | `src/components/UI/Modal.tsx` | component rendering | ✅ WIRED | Imports Modal, tests open/close |
+| `tests/components/ui/Toast.test.tsx` | `src/components/UI/Toast.tsx` | component rendering | ✅ WIRED | Imports Toast, tests notifications |
 | `tests/components/ui/Toggle.test.tsx` | `src/components/ui/Toggle.tsx` | component rendering | ✅ WIRED | Imports Toggle, tests states |
 | `tests/components/ui/FormError.test.tsx` | `src/components/ui/FormError.tsx` | component rendering | ✅ WIRED | Imports FormError, tests validation |
 | `tests/hooks/members/useMembers.test.ts` | `src/hooks/members/useMembers.ts` | renderHook testing | ✅ WIRED | Imports hook, tests CRUD |
@@ -120,6 +123,68 @@ All test files properly import and test their corresponding components/hooks:
 | `tests/hooks/useSettings.test.ts` | `src/hooks/useSettings.ts` | renderHook testing | ✅ WIRED | Imports hook, tests settings |
 
 **Status:** All 16 key links verified as WIRED
+
+---
+
+## Gap Closure Verification
+
+### Plan 03-05: Toast Component act() Wrapping Fix
+
+**Truths Verified:**
+- ✅ "Toast component tests run without React warnings"
+- ✅ "All button clicks in tests are wrapped in act(...)"
+
+**Artifacts Verified:**
+- ✅ `tests/components/ui/Toast.test.tsx` - 8 button clicks wrapped in `await act(async () => { ... })`
+  - Line 76: successBtn.click() - displays success toast
+  - Line 91: errorBtn.click() - displays error toast
+  - Line 106: infoBtn.click() - displays info toast
+  - Line 121: warningBtn.click() - displays warning toast
+  - Line 138: successBtn.click() - toast includes close button
+  - Line 155: successBtn.click() - dismisses toast when close button is clicked
+  - Line 163: closeBtn.click() - dismisses toast when close button is clicked
+  - Line 176: successBtn.click() - renders toast with correct accessibility role
+
+**Key Links Verified:**
+- ✅ `tests/components/ui/Toast.test.tsx` → `src/components/UI/Toast.tsx` via `setToasts` pattern
+- ✅ 0 Toast-specific warnings in stderr when running tests
+
+**Commit:** b4b3682 (fix: wrap Toast button clicks with act() to eliminate React warnings)
+
+**Result:** Toast tests now run cleanly with all 9 tests passing and no React warnings
+
+### Plan 03-06: Documentation Correction
+
+**Truths Verified:**
+- ✅ "Test counts in 03-03-SUMMARY.md match actual implementation"
+- ✅ "All documented test counts reflect real test counts"
+
+**Artifacts Verified:**
+- ✅ `.planning/phases/03-shared-components-hooks/03-03-SUMMARY.md` - All 9 sections updated with correct values
+
+**Verification via grep:**
+```
+useMembers: 13 tests (verified via grep -c "^\s*it(" tests/hooks/members/useMembers.test.ts)
+useMemberSort: 18 tests (verified via grep -c "^\s*it(" tests/hooks/members/useMemberSort.test.ts)
+useMembersFilters: 25 tests (verified via grep -c "^\s*it(" tests/hooks/members/useMembersFilters.test.ts)
+useFilteredMembers: 26 tests (verified via grep -c "^\s*it(" tests/hooks/members/useFilteredMembers.test.ts)
+Total: 82 tests (13+18+25+26)
+```
+
+**Sections Updated:**
+- Line 12: Dependency graph provides section
+- Line 52: Plan description header (94 → 82)
+- Line 64: useMembers header (25 → 13)
+- Line 70: useMemberSort header (20 → 18)
+- Line 77: useMembersFilters header (23 → 25)
+- Lines 97-101: Test count table (all counts corrected)
+- Lines 105-107: Task commit descriptions
+- Lines 116-118: Files table
+- Line 157: Next phase readiness section
+
+**Commit:** deffcdf (fix: correct test counts in 03-03-SUMMARY.md)
+
+**Result:** Documentation now accurately reflects actual implementation
 
 ---
 
@@ -163,10 +228,13 @@ All test files properly import and test their corresponding components/hooks:
 - No console.log usage without assertions
 - All test files are substantive (minimum 91 lines, maximum 458 lines)
 - Test files follow consistent patterns established in Phase 2
+- Gap closure plans (03-05, 03-06) completed successfully with no new anti-patterns
 
 **Minor warnings observed:**
-- Some React state update warnings in stderr (act() wrapper warnings) - **non-blocking**, all tests pass
-- These warnings are cosmetic and do not indicate test failures
+- React state update warnings remain in useSettings.test.ts and Modal.test.tsx
+- These warnings are in components that were NOT part of gap closure plan 03-05
+- The gap closure plan 03-05 was specifically for Toast.test.tsx and successfully eliminated Toast-specific warnings
+- Remaining warnings are cosmetic and do not affect test results (all 254 tests pass)
 
 ---
 
@@ -175,20 +243,20 @@ All test files properly import and test their corresponding components/hooks:
 ```
 Test Files  21 passed (21)
 Tests       254 passed (254)
-Start at    04:12:56
-Duration    23.77s
+Start at    06:20:29
+Duration    23.25s
 ```
 
 ### Phase 3 Test Files
 - `tests/components/Layout.test.tsx` (5 tests)
 - `tests/components/Sidebar.test.tsx` (8 tests)
 - `tests/components/ui/Modal.test.tsx` (7 tests)
-- `tests/components/ui/Toast.test.tsx` (9 tests)
+- `tests/components/ui/Toast.test.tsx` (9 tests) ✨ **Gap closure: act() wrapping applied**
 - `tests/components/ui/Toggle.test.tsx` (14 tests)
 - `tests/components/ui/FormError.test.tsx` (11 tests)
-- `tests/hooks/members/useMembers.test.ts` (13 tests)
-- `tests/hooks/members/useMemberSort.test.ts` (18 tests)
-- `tests/hooks/members/useMembersFilters.test.ts` (25 tests)
+- `tests/hooks/members/useMembers.test.ts` (13 tests) ✨ **Documentation corrected: 13 tests**
+- `tests/hooks/members/useMemberSort.test.ts` (18 tests) ✨ **Documentation corrected: 18 tests**
+- `tests/hooks/members/useMembersFilters.test.ts` (25 tests) ✨ **Documentation corrected: 25 tests**
 - `tests/hooks/members/useFilteredMembers.test.ts` (26 tests)
 - `tests/hooks/useThemeColor.test.ts` (12 tests)
 - `tests/hooks/useDarkMode.test.ts` (21 tests)
@@ -208,17 +276,19 @@ Duration    23.77s
 
 ## Re-Verification Notes
 
-**Previous Verification:** 2026-03-07T03:50:00Z
-**Status:** Previously passed with 4/4 truths verified
-**Current Verification:** Confirms all previous findings remain accurate
+**Previous Verification:** 2026-03-07T04:15:00Z
+**Status:** Previously passed with 16/16 requirements verified
+**Gap Closures Completed Since Previous Verification:**
+1. **Plan 03-05** (completed 2026-03-07T06:03:36Z): Fixed React warnings in Toast.test.tsx
+2. **Plan 03-06** (completed 2026-03-07T06:01:36Z): Corrected documentation in 03-03-SUMMARY.md
 
-**Test Count Adjustments:**
-Minor discrepancies between SUMMARY claims and actual test counts (all tests pass):
-- useMembers: SUMMARY claimed 25, actual 13 tests
-- useMemberSort: SUMMARY claimed 20, actual 18 tests
-- useMembersFilters: SUMMARY claimed 23, actual 25 tests
+**Current Verification:** Confirms all previous findings remain accurate and both gaps have been successfully closed
 
-These discrepancies are documentation errors only and do not affect the goal achievement. All tests pass, coverage is comprehensive, and the phase goal is fully achieved.
+**Gap Closure Outcomes:**
+- ✅ Toast tests now run without React warnings (0 Toast-specific warnings in stderr)
+- ✅ Documentation accurately reflects actual test counts (verified via grep)
+- ✅ All 254 tests still passing
+- ✅ No regressions introduced by gap closure changes
 
 ---
 
@@ -235,10 +305,21 @@ All shared UI components (Layout, Sidebar, Modal, Toast, Toggle, FormError) and 
 - ✅ All key links verified (tests properly import and test target code)
 - ✅ No anti-patterns detected
 - ✅ Consistent test patterns established for future phases
+- ✅ Gap closure plans completed successfully:
+  - Toast React warnings eliminated
+  - Documentation now accurate
+
+**Plans Completed:** 6/6 (4 original + 2 gap closure)
+- [x] 03-01-PLAN.md — Test Layout and Sidebar components
+- [x] 03-02-PLAN.md — Test Modal, Toast, Toggle, FormError components
+- [x] 03-03-PLAN.md — Test member hooks
+- [x] 03-04-PLAN.md — Test general hooks
+- [x] 03-05-PLAN.md — Fix React warnings in Toast.test.tsx (GAP CLOSURE)
+- [x] 03-06-PLAN.md — Correct test counts in 03-03-SUMMARY.md (GAP CLOSURE)
 
 **Ready for Phase 04: Integration Tests and Coverage Validation**
 
 ---
 
-_Verified: 2026-03-07T04:15:00Z_
+_Verified: 2026-03-07T06:22:00Z_
 _Verifier: Claude (gsd-verifier)_
