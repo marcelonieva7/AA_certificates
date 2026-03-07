@@ -9,9 +9,9 @@ requires:
 - phase: 02-testing-infrastructure
 provides: Vitest configuration, React Testing Library, test utilities
 provides:
-- useMembers hook tests (25 tests) - CRUD operations
-- useMemberSort hook tests (20 tests) - sorting operations
-- useMembersFilters hook tests (23 tests) - filter state management
+- useMembers hook tests (13 tests) - CRUD operations
+- useMemberSort hook tests (18 tests) - sorting operations
+- useMembersFilters hook tests (25 tests) - filter state management
 - useFilteredMembers hook tests (26 tests) - combined filtering and sorting
 affects: [03-shared-components-hooks, testing, member-management]
 
@@ -49,7 +49,7 @@ completed: 2026-03-07T03:35:00Z
 
 # Phase 3 Plan 3: Member Hooks Tests Summary
 
-**Tested all member-related hooks with 94 new tests: useMembers (25), useMemberSort (20), useMembersFilters (23), useFilteredMembers (26).**
+**Tested all member-related hooks with 82 new tests: useMembers (13), useMemberSort (18), useMembersFilters (25), useFilteredMembers (26).**
 
 ## Performance
 
@@ -61,20 +61,20 @@ completed: 2026-03-07T03:35:00Z
 
 ## Accomplishments
 
-### 1. useMembers Hook (25 tests)
+### 1. useMembers Hook (13 tests)
 - **Initial loading:** Fetches members on mount, lazy loading option
 - **CRUD operations:** Add, update, delete, getById, addMany, clear, reload
 - **Error handling:** Fetch errors, reload errors, error clearing on success
 - **Loading states:** Loading flag during async operations
 
-### 2. useMemberSort Hook (20 tests)
+### 2. useMemberSort Hook (18 tests)
 - **Initial state:** Null config, custom initial config
 - **setSortConfig:** Update config, set to null
 - **handleSort:** Toggle asc/desc, switch columns, different field keys
 - **getSortIcon:** Correct icons for unsorted/asc/desc, proper colors
 - **Integration:** Consistent state across operations, stable function references
 
-### 3. useMembersFilters Hook (23 tests)
+### 3. useMembersFilters Hook (25 tests)
 - **Initial state:** Empty search, null sort, all month/year, no week
 - **setSearchTerm:** Update search, handle special characters
 - **setSortConfig:** Update sort, set to null
@@ -94,17 +94,17 @@ completed: 2026-03-07T03:35:00Z
 ### Total Test Counts
 | Hook | Tests | Coverage |
 |------|-------|----------|
-| useMembers | 25 | CRUD, loading, errors |
-| useMemberSort | 20 | Sorting, icons, state |
-| useMembersFilters | 23 | Filter state management |
+| useMembers | 13 | CRUD, loading, errors |
+| useMemberSort | 18 | Sorting, icons, state |
+| useMembersFilters | 25 | Filter state management |
 | useFilteredMembers | 26 | Combined filtering/sorting |
-| **Total** | **94** | **All member hooks** |
+| **Total** | **82** | **All member hooks** |
 
 ## Task Commits
 
-1. **Task 1: Test useMembers hook** - Pre-existing (25 tests)
-2. **Task 2: Test useMemberSort hook** - Pre-existing (20 tests)
-3. **Task 3: Test useMembersFilters hook** - Pre-existing (23 tests)
+1. **Task 1: Test useMembers hook** - Pre-existing (13 tests)
+2. **Task 2: Test useMemberSort hook** - Pre-existing (18 tests)
+3. **Task 3: Test useMembersFilters hook** - Pre-existing (25 tests)
 4. **Task 4: Test useFilteredMembers hook** - `aeccc46` (26 tests)
 
 **Plan metadata:** To be committed
@@ -113,9 +113,9 @@ completed: 2026-03-07T03:35:00Z
 
 | File | Purpose | Tests |
 |------|---------|-------|
-| `tests/hooks/members/useMembers.test.ts` | CRUD operations for member data | 25 |
-| `tests/hooks/members/useMemberSort.test.ts` | Sorting logic and UI helpers | 20 |
-| `tests/hooks/members/useMembersFilters.test.ts` | Filter state management | 23 |
+| `tests/hooks/members/useMembers.test.ts` | CRUD operations for member data | 13 |
+| `tests/hooks/members/useMemberSort.test.ts` | Sorting logic and UI helpers | 18 |
+| `tests/hooks/members/useMembersFilters.test.ts` | Filter state management | 25 |
 | `tests/hooks/members/useFilteredMembers.test.ts` | Combined filtering and sorting | 26 |
 
 ## Patterns Established
@@ -154,7 +154,7 @@ None - no external service configuration required.
 
 ## Next Phase Readiness
 
-Phase 3 plan 03 complete. All member hooks tested with 94 tests. Ready for Phase 4 (Coverage & Integration Tests).
+Phase 3 plan 03 complete. All member hooks tested with 82 tests. Ready for Phase 4 (Coverage & Integration Tests).
 
 ---
 *Phase: 03-shared-components-hooks*
