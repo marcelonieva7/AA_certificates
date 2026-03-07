@@ -73,7 +73,7 @@ describe('Toast', () => {
       )
 
       const successBtn = screen.getByTestId('success-btn')
-      successBtn.click()
+      await act(async () => { successBtn.click() })
 
       await waitFor(() => {
         expect(screen.getByText('Success message')).toBeInTheDocument()
@@ -88,7 +88,7 @@ describe('Toast', () => {
       )
 
       const errorBtn = screen.getByTestId('error-btn')
-      errorBtn.click()
+      await act(async () => { errorBtn.click() })
 
       await waitFor(() => {
         expect(screen.getByText('Error message')).toBeInTheDocument()
@@ -103,7 +103,7 @@ describe('Toast', () => {
       )
 
       const infoBtn = screen.getByTestId('info-btn')
-      infoBtn.click()
+      await act(async () => { infoBtn.click() })
 
       await waitFor(() => {
         expect(screen.getByText('Info message')).toBeInTheDocument()
@@ -118,7 +118,7 @@ describe('Toast', () => {
       )
 
       const warningBtn = screen.getByTestId('warning-btn')
-      warningBtn.click()
+      await act(async () => { warningBtn.click() })
 
       await waitFor(() => {
         expect(screen.getByText('Warning message')).toBeInTheDocument()
@@ -135,7 +135,7 @@ describe('Toast', () => {
       )
 
       const successBtn = screen.getByTestId('success-btn')
-      successBtn.click()
+      await act(async () => { successBtn.click() })
 
       await waitFor(() => {
         // Toast should have a close button
@@ -152,7 +152,7 @@ describe('Toast', () => {
       )
 
       const successBtn = screen.getByTestId('success-btn')
-      successBtn.click()
+      await act(async () => { successBtn.click() })
 
       await waitFor(() => {
         expect(screen.getByText('Success message')).toBeInTheDocument()
@@ -160,7 +160,7 @@ describe('Toast', () => {
 
       // Click the close button - it should not throw an error
       const closeBtn = screen.getByRole('button', { name: /cerrar/i })
-      expect(() => closeBtn.click()).not.toThrow()
+      await act(async () => { closeBtn.click() })
     })
   })
 
@@ -173,7 +173,7 @@ describe('Toast', () => {
       )
 
       const successBtn = screen.getByTestId('success-btn')
-      successBtn.click()
+      await act(async () => { successBtn.click() })
 
       await waitFor(() => {
         // Toast should have role="status" for accessibility
