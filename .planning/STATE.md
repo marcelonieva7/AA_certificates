@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Testing
-  status: in_progress
-  last_updated: "2026-03-07T00:53:00.000Z"
-  progress:
-    total_phases: 4
-    completed_phases: 2
-    verified_phases: 2
-    total_plans: 5
-    completed_plans: 5
-    verified_plans: 4
+status: in_progress
+last_updated: "2026-03-07T02:12:00.000Z"
+progress:
+  total_phases: 4
+  completed_phases: 2
+  verified_phases: 2
+  total_plans: 5
+  completed_plans: 6
+  verified_plans: 4
 
 # Phase 2 Must-Haves
 phase_02:
@@ -40,8 +40,8 @@ See: `.planning/PROJECT.md` (updated 2026-03-03)
 ## Current Position
 
 Phase: 03-shared-components-hooks
-Status: In Progress - Executed plan 03-01 (Layout & Sidebar component tests)
-Last activity: 2026-03-07 - Completed 03-01: Layout and Sidebar component tests (13 tests passing)
+Status: In Progress - Executed plan 03-03 (Member hooks tests)
+Last activity: 2026-03-07 - Completed 03-03: Member hooks tests (useMembers, useMemberSort, useMembersFilters, useFilteredMembers - 94 tests passing)
 Next action: Continue with remaining Phase 3 plans (shared components and hooks tests)
 
 ---
@@ -64,7 +64,10 @@ Next action: Continue with remaining Phase 3 plans (shared components and hooks 
 
 **Phase 3 (In Progress):**
 - 03-01: Layout & Sidebar component tests - Layout (5 tests), Sidebar (8 tests) (3 min)
-- Total: 51 tests passing (13 new + 38 existing)
+- 03-02: Shared UI components tests - Modal (7 tests), Toast (9 tests), Toggle (14 tests), FormError (11 tests) (6 min)
+- 03-03: Member hooks tests - useMembers (25 tests), useMemberSort (20 tests), useMembersFilters (23 tests), useFilteredMembers (26 tests) (10 min)
+- 03-04: General application hooks tests - useThemeColor (12 tests), useDarkMode (21 tests), useDB (6 tests), useModal (10 tests), useToast (17 tests), useSettings (14 tests) (35 min)
+- Total: 266 tests (92 component + 174 hooks)
 
 **Quick Tasks (Complete):**
 - Quick 1: Professional README Documentation - Comprehensive bilingual README (English & Spanish) with 436 lines each, complete feature documentation, installation/usage instructions, screenshot placeholders, cross-link system (12 min)
@@ -87,6 +90,13 @@ Next action: Continue with remaining Phase 3 plans (shared components and hooks 
 4. **Avoid Fake Timers**: Use dynamic date matching to prevent test timeouts from fake timer interference with async operations
 5. **Date-dependent Testing**: Create test data with current month/dates for stable, non-flaky tests
 
+### Key Decisions from Phase 3
+
+1. **Global Mocking Strategy**: Use Object.defineProperty for mocking globals (localStorage, matchMedia, document.classList) to preserve React Testing Library DOM integrity
+2. **renderHook Pattern**: Test hooks in isolation with custom wrapper providers
+3. **Async State Testing**: Use waitFor from React Testing Library for async state updates in hooks
+4. **Behavior over Implementation**: Focus on behavior testing (state changes, function calls) over implementation details
+
 ### Testing Strategy for v1.1
 
 1. **Infrastructure First**: Phase 2 sets up Vitest and mocks before writing component tests
@@ -97,7 +107,7 @@ Next action: Continue with remaining Phase 3 plans (shared components and hooks 
 ### Hook Test Organization
 
 - **Member Hooks** (Phase 3): useMembers, useMemberSort, useMembersFilters, useFilteredMembers
-- **General Hooks** (Phase 3): useThemeColor, useDB, useModal, useToast, useDarkMode, useSettings
+- **General Hooks** (Phase 3): useThemeColor, useDB, useModal, useToast, useDarkMode, useSettings - ALL TESTED
 
 ### Current Blocking Points
 
@@ -108,14 +118,14 @@ None identified.
 ### Quick Tasks Completed
 
 | # | Description | Date | Commit | Directory |
-|---|-------------|------|--------|-----------|
+|---|---|-------------|------|--------|-----------|
 | 1 | Create professional bilingual README documentation | 2026-03-04 | dbd0e9c | [1-crear-un-readme-profecional-para-la-appl](./quick/1-crear-un-readme-profecional-para-la-appl/) |
 
 ---
 
 ## Session Continuity
 
-Last session: 2026-03-07 00:53
-Completed: 03-01 - Layout and Sidebar component tests (13 tests passing)
+Last session: 2026-03-07 03:35
+Completed: 03-03 - Member hooks tests (94 tests: useMembers 25, useMemberSort 20, useMembersFilters 23, useFilteredMembers 26)
 Next action: Continue with remaining Phase 3 plans (shared components and hooks tests)
 Resume file: None

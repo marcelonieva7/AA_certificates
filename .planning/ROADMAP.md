@@ -81,12 +81,12 @@ Plans:
 3. General hooks (useDB, useThemeColor, useModal, useToast, useDarkMode, useSettings) have passing tests
 4. Hook tests cover state mutations, side effects, and error handling
 
-**Plans:** 1/4 Complete
+**Plans:** 3/4 Complete
 
 Plans:
 - [x] 03-01-PLAN.md — Test Layout and Sidebar components (COMPLETED)
-- [ ] 03-02-PLAN.md — Test Modal, Toast, Toggle, FormError components
-- [ ] 03-03-PLAN.md — Test member hooks (useMembers, useMemberSort, useMembersFilters, useFilteredMembers)
+- [x] 03-02-PLAN.md — Test Modal, Toast, Toggle, FormError components (COMPLETED)
+- [x] 03-03-PLAN.md — Test member hooks (useMembers, useMemberSort, useMembersFilters, useFilteredMembers) (COMPLETED)
 - [ ] 03-04-PLAN.md — Test general hooks (useThemeColor, useDB, useModal, useToast, useDarkMode, useSettings)
 
 ---
@@ -116,5 +116,5 @@ Plans:
 |-------|----------------|--------------|--------|-----------|
 | 1. Architecture Refactoring | 4/4 | 4/4 | VERIFIED | 2026-03-03 |
 | 2. Testing Infrastructure & Member Components | 4/4 | 4/4 | VERIFIED | 2026-03-04 |
-| 3. Shared Components & Hooks | 4/4 | 0/0 | In Progress | - |
+| 3. Shared Components & Hooks | 3/4 | 0/0 | In Progress | - |
 | 4. Coverage & Integration Tests | 0/0 | 0/0 | Not started | - |
