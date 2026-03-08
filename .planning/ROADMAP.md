@@ -99,14 +99,15 @@ Plans:
 
 **Depends on:** Phase 3
 
-**Requirements:** TEST-04, INTE-01, INTE-02, INTE-03, INTE-04
+**Requirements:** TEST-04, INTE-01, INTE-02, INTE-03 (INTE-04 deferred)
 
 **Success Criteria** (what must be TRUE):
 
 1. Code coverage exceeds 80% threshold across all modules
 2. Integration tests validate member CRUD end-to-end workflow
 3. Integration tests validate filtering and search functionality
-4. Integration tests validate certificate generation and PDF preview
+
+**Context:** Captured via /gsd-discuss-phase — 80% threshold, Vitest + MSW, skip INTE-04
 
 **Plans:** TBD
 
@@ -119,4 +120,4 @@ Plans:
 | 1. Architecture Refactoring | 4/4 | 4/4 | VERIFIED | 2026-03-03 |
 | 2. Testing Infrastructure & Member Components | 4/4 | 4/4 | VERIFIED | 2026-03-04 |
 | 3. Shared Components & Hooks | 4/6 | 0/2 | Gap Closure | - |
-| 4. Coverage & Integration Tests | 0/0 | 0/0 | Not started | - |
+| 4. Coverage & Integration Tests | 0/0 | 0/0 | Planning | - |
