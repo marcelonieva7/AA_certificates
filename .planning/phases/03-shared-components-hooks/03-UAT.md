@@ -1,5 +1,5 @@
 ---
-status: diagnosed
+status: complete
 phase: 03-shared-components-hooks
 source: 03-01-SUMMARY.md, 03-02-SUMMARY.md, 03-03-SUMMARY.md, 03-04-SUMMARY.md
 started: 2026-03-07T04:00:00Z
@@ -47,31 +47,34 @@ passed: 4
 issues: 2
 pending: 0
 skipped: 0
+gap_status: closed
 
 ## Gaps
 
 - truth: "Shared UI component tests run without React warnings"
-  status: failed
-  reason: "User reported: Multiple warnings in Toast.test.tsx: React state updates not wrapped in act(...)"
+  status: closed
+  reason: "Fixed in plan 03-05: Wrapped 8 button clicks with act()"
   severity: minor
   test: 4
   root_cause: "User interactions in tests (button clicks) trigger synchronous React state updates (setToasts) that are not wrapped in act(...). React Testing Library's waitFor only batches async operations, but synchronous state updates from event handlers need explicit act(...) wrapping"
   artifacts:
-    - path: "tests/components/ui/Toast.test.tsx"
-      issue: "Button clicks at lines 76, 91, 106, 121, 163 need act() wrappers"
-  missing:
-    - "Wrap button clicks at lines 76, 91, 106, 121, 163 with act(...): await act(async () => { successBtn.click() })"
+  - path: "tests/components/ui/Toast.test.tsx"
+    issue: "Button clicks at lines 76, 91, 106, 121, 163 need act() wrappers"
+  missing: []
+  fix_plan: "03-05-PLAN.md (executed)"
+  closed_by: "03-05"
   debug_session: ".planning/debug/toast-act-warnings.md"
 
 - truth: "Member hook test counts match documentation"
-  status: failed
-  reason: "User reported: useMembers.test.ts has 13 tests, not 25 as documented in SUMMARY.md. Tests pass but documentation is incorrect"
+  status: closed
+  reason: "Fixed in plan 03-06: Corrected test counts in 03-03-SUMMARY.md"
   severity: minor
   test: 5
   root_cause: "Documentation error in 03-03-SUMMARY.md - test counts do not match actual implementation. UseMembers: 13 vs 25, useMemberSort: 18 vs 20, useMembersFilters: 25 vs 23, useFilteredMembers: 26 (accurate)"
   artifacts:
-    - path: ".planning/phases/03-shared-components-hooks/03-03-SUMMARY.md"
-      issue: "Test counts misstated in multiple sections"
-  missing:
-    - "Update 03-03-SUMMARY.md: useMembers (25→13), useMemberSort (20→18), useMembersFilters (23→25), totals (94→82)"
+  - path: ".planning/phases/03-shared-components-hooks/03-03-SUMMARY.md"
+    issue: "Test counts misstated in multiple sections"
+  missing: []
+  fix_plan: "03-06-PLAN.md (executed)"
+  closed_by: "03-06"
   debug_session: ".planning/debug/members-test-count.md"
