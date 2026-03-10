@@ -1,0 +1,99 @@
+.view-transition-root {
+  view-transition-name: route;
+}
+
+aside {
+  view-transition-name: none;
+}
+
+aside.transition-aside {
+  view-transition-name: aside;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(route),
+  ::view-transition-new(route) {
+    animation: none !important;
+  }
+}
+
+@keyframes circle-in {
+  from {
+    clip-path: circle(0% at 50% 0%);
+  }
+
+  to {
+    clip-path: circle(120% at 50% 0%);
+  }
+}
+
+:root {
+  --salida: slide-in-left;
+  --entrada: slide-out-right
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-85px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-out-right {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(85px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(85px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-out-left {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(-85px);
+    opacity: 0;
+  }
+}
+
+::view-transition-old(route) {
+  animation: slide-out-right 460ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+::view-transition-new(route) {
+  animation: slide-in-left 460ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+::view-transition-old(aside) {
+  animation: slide-out-left 460ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+::view-transition-new(aside) {
+  animation: slide-in-right 460ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}

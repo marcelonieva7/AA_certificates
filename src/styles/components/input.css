@@ -1,0 +1,9 @@
+@layer components {
+  .input-primary {
+    @apply w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm dark:bg-slate-800 dark:border-slate-700 dark:text-white focus:ring-primary focus:border-primary transition-all;
+  }
+
+  .form-error {
+    @apply text-xs text-red-500;
+  }
+}

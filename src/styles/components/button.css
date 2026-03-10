@@ -1,0 +1,66 @@
+@layer components {
+  .btn {
+    @apply px-4 py-2.5 text-sm rounded-lg transition-colors duration-150;
+
+    &:disabled {
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+  }
+
+  .btn.primary {
+    @apply font-bold bg-primary text-white shadow-sm;
+
+    &:hover {
+      @apply bg-primary-dark;
+    }
+
+    &:disabled {
+      background-color: color-mix(
+        in srgb,
+        var(--color-primary) 35%,
+        transparent
+      );
+      color: color-mix(
+        in srgb,
+        white 60%,
+        transparent
+      );
+      box-shadow: none;
+    }
+  }
+
+  .btn.secondary {
+    @apply font-medium text-slate-600 dark:text-slate-300;
+
+    &:hover {
+      @apply bg-slate-100 dark:bg-slate-800;
+    }
+
+    &:disabled {
+      background-color: color-mix(
+        in srgb,
+        var(--color-slate-200) 60%,
+        transparent
+      );
+      color: color-mix(
+        in srgb,
+        var(--color-slate-500) 60%,
+        transparent
+      );
+    }
+
+    .dark &:disabled {
+      background-color: color-mix(
+        in srgb,
+        var(--color-slate-800) 70%,
+        transparent
+      );
+      color: color-mix(
+        in srgb,
+        var(--color-slate-400) 60%,
+        transparent
+      );
+    }
+  }
+}
