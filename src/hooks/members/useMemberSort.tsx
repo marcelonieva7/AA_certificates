@@ -1,11 +1,11 @@
-import { useState, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import type { SortMembersConfig } from '@/types/members';
 
 type UseMemberSortReturn = {
   sortConfig: SortMembersConfig;
   setSortConfig: (config: SortMembersConfig) => void;
   handleSort: (key: string) => void;
-  getSortIcon: (key: string) => JSX.Element;
+  getSortIcon: (key: string) => React.JSX.Element;
 };
 
 type UseMemberSortProps = {
