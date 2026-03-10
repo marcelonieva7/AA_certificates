@@ -35,12 +35,14 @@ A simple, offline-capable admin dashboard for managing member records and genera
 - **Tech Stack:** React 19, React Router 7, IndexedDB, Tailwind CSS 4, Motion, jsPDF
 - **Pattern:** Repository pattern with custom hooks
 - **Storage:** Local browser IndexedDB (no backend)
+- **Package Manager:** pnpm
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | IndexedDB over server | Offline-first, no backend needed | — Pending |
+| pnpm over npm/yarn | More efficient disk space usage and faster installations | — Pending |
 ---
 
 ## Current Milestone: v1.1 Testing
