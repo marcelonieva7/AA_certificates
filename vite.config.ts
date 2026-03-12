@@ -31,5 +31,9 @@ export default defineConfig({
       reporter: ['text', 'json', 'html'],
       exclude: ['tests/', 'src/main.tsx']
     }
+  },
+  server: {
+    host: true,
+    allowedHosts: true
   }
 })
