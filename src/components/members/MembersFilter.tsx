@@ -3,6 +3,8 @@ import { useDebounceCallback } from "usehooks-ts";
 
 import type { Member } from "@/types";
 import type { MembersFiltersState, SortMembersConfig } from "@/types/members";
+import { Select } from "@/components/ui/form/Select";
+import { Input } from "@/components/ui/form/Input";
 
 type MembersFilterProps = {
   members: Member[]
@@ -63,36 +65,39 @@ export const MembersFilter: React.FC<MembersFilterProps> = ({ members, filters, 
           >
             Este Mes
           </button>
-          <div className="h-6 w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
-          <select
-            value={filters.month}
-            onChange={(e) => { setMonth(e.target.value) }}
-            className="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-sm py-1.5 pl-2 pr-8 focus:ring-primary focus:border-primary text-slate-700 dark:text-white"
-          >
-            <option value="all">Meses</option>
-            <option value="01">Enero</option>
-            <option value="02">Febrero</option>
-            <option value="03">Marzo</option>
-            <option value="04">Abril</option>
-            <option value="05">Mayo</option>
-            <option value="06">Junio</option>
-            <option value="07">Julio</option>
-            <option value="08">Agosto</option>
-            <option value="09">Septiembre</option>
-            <option value="10">Octubre</option>
-            <option value="11">Noviembre</option>
-            <option value="12">Diciembre</option>
-          </select>
-          <select
-            value={filters.year}
-            onChange={(e) => { setYear(e.target.value) }}
-            className="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-sm py-1.5 pl-2 pr-8 focus:ring-primary focus:border-primary text-slate-700 dark:text-white"
-          >
-            <option value="all">Años</option>
-            {availableYears.map(year => (
-              <option key={year} value={year}>{year === '0000' ? 'Sin Año' : year}</option>
-            ))}
-          </select>
+<div className="h-6 w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
+        <Select
+          value={filters.month}
+          onValueChange={(val) => setMonth(val || 'all')}
+          size="sm"
+          options={[
+            { value: 'all', label: 'Meses' },
+            { value: '01', label: 'Enero' },
+            { value: '02', label: 'Febrero' },
+            { value: '03', label: 'Marzo' },
+            { value: '04', label: 'Abril' },
+            { value: '05', label: 'Mayo' },
+            { value: '06', label: 'Junio' },
+            { value: '07', label: 'Julio' },
+            { value: '08', label: 'Agosto' },
+            { value: '09', label: 'Septiembre' },
+            { value: '10', label: 'Octubre' },
+            { value: '11', label: 'Noviembre' },
+            { value: '12', label: 'Diciembre' },
+          ]}
+        />
+        <Select
+          value={filters.year}
+          onValueChange={(val) => setYear(val || 'all')}
+          size="sm"
+          options={[
+            { value: 'all', label: 'Años' },
+            ...availableYears.map(year => ({
+              value: year,
+              label: year === '0000' ? 'Sin Año' : year
+            }))
+          ]}
+        />
 
           {hasActiveFilters && (
             <button onClick={resetFilters} className="ml-2 text-xs text-red-500 font-bold hover:text-red-700 flex items-center gap-1">
@@ -101,16 +106,16 @@ export const MembersFilter: React.FC<MembersFilterProps> = ({ members, filters, 
           )}
         </div>
 
-        <div className="w-full md:w-64 relative">
-          <span className="material-symbols-outlined absolute left-3 top-2.5 text-slate-400">search</span>
-          <input
-            className="input-primary block pl-10 pr-3 py-2 focus:ring-2"
-            placeholder="Buscar por nombre..."
-            type="text"
-            value={search}
-            onChange={handleSearchChange}
-          />
-        </div>
+<div className="w-full md:w-64 relative">
+        <span className="material-symbols-outlined absolute left-3 top-2.5 text-slate-400">search</span>
+        <Input
+          className="block pl-10 pr-3 py-2 focus:ring-2"
+          placeholder="Buscar por nombre..."
+          type="text"
+          value={search}
+          onChange={handleSearchChange}
+        />
+      </div>
       </div>
     </div>
   )

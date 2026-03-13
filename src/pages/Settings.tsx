@@ -12,7 +12,9 @@ import { useDarkMode } from '@/hooks/useDarkMode';
 import { useTemplate } from '@/hooks/useTemplates';
 import { THEME_COLORS, useThemeColor, type ThemeColor } from '@/hooks/useThemeColor';
 import { deserializeData, downloadBinary, serializeData } from '@/utils';
-import { Toggle } from '@/components/UI/Toggle';
+import { Switch } from '@/components/ui/form/Switch';
+import { Input } from '@/components/ui/form/Input';
+import { FormField } from '@/components/ui/form/FormField';
 import { AnimatePresence, motion } from 'motion/react';
 
 const Settings: React.FC = () => {
@@ -167,7 +169,7 @@ const Settings: React.FC = () => {
                                 <span className="text-sm font-medium text-slate-900 dark:text-white">Modo Oscuro</span>
                                 <span className="text-xs text-slate-500">Ajusta la interfaz para reducir la fatiga visual.</span>
                             </div>
-                            <Toggle checked={isDarkMode} onChange={handleDarkModeToggle} />
+                            <Switch checked={isDarkMode} onChange={handleDarkModeToggle} />
                         </div>
                         <div>
                             <div className="flex flex-col gap-1 mb-3">
@@ -214,26 +216,23 @@ const Settings: React.FC = () => {
                         <h3 className="text-base font-semibold text-slate-900 dark:text-white">Datos del Grupo</h3>
                     </div>
                     <div className="p-6 space-y-6">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="flex flex-col gap-2">
-                                <label htmlFor='groupName' className="text-sm font-medium text-slate-900 dark:text-gray-200">Nombre del Grupo</label>
-                                <input
-                                    id='settings-groupName'
-                                    name='groupName'
-                                    className={clsx(
-                                        "w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-[#131d26] dark:text-white",
-                                        "h-11 px-3 py-2 text-sm focus:border-primary focus:ring-primary shadow-sm",
-                                        "invalid:border-pink-500 invalid:text-pink-600 focus:invalid:border-pink-500",
-                                        gnState.loading && "animate-pulse"
-                                    )}
-                                    type="text"
-                                    defaultValue={groupName}
-                                    onChange={handleGroupNameChange}
-                                    minLength={2}
-                                    required
-                                />
-                            </div>
-                        </div>
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <FormField
+            label="Nombre del Grupo"
+            htmlFor="groupName"
+            required
+          >
+            <Input
+              id="settings-groupName"
+              name="groupName"
+              type="text"
+              defaultValue={groupName}
+              onChange={handleGroupNameChange}
+              minLength={2}
+              className={gnState.loading ? "animate-pulse" : ""}
+            />
+          </FormField>
+        </div>
                     </div>
                 </div>
 
