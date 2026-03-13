@@ -126,14 +126,20 @@ src/
 | 2.10 | Crear barrel export | 2.1-2.9 |
 | 2.11 | Migrar Settings.tsx | 2.10 |
 | 2.12 | Migrar Members.tsx | 2.10 |
+| **2.13** | **Refactorizar Input con Field** | **Fase 1** |
+| **2.14** | **Refactorizar Select con Field** | **2.13** |
+| **2.15** | **Refactorizar Textarea con Field** | **2.13** |
+| **2.16** | **Refactorizar NumberInput con NumberField** | **2.13** |
+| **2.17** | **Refactorizar Checkbox con Base UI** | **2.13** |
+| **2.18** | **Refactorizar Switch con Base UI** | **2.13** |
+| **2.19** | **Refactorizar RadioGroup con Base UI** | **2.13** |
+| **2.20** | **Refactorizar FormField con Field** | **2.13** |
+| **2.21** | **Refactorizar SearchableSelect con Field** | **2.14** |
+| **2.22** | **Actualizar barrel exports** | **2.13-2.21** |
+
+> **Nota:** Las tareas 2.13-2.22 refactorizan los componentes para alinearse con el Base UI Forms Handbook (https://base-ui.com/react/handbook/forms.md), integrando `Field`, `Fieldset`, y los componentes nativos de Base UI.
 
 ### Fase 3: Overlay Components (8 tareas)
-
-**Branch:** `feat/ui-overlay-components`
-
-| # | Tarea | Dependencias |
-|---|-------|--------------|
-| 3.1 | Crear `Modal` (Base UI + Tailwind) | Fase 1 |
 | 3.2 | Crear `Drawer` | 3.1 |
 | 3.3 | Crear `Popover` | 3.1 |
 | 3.4 | Crear `Menu` | 3.3 |
@@ -244,7 +250,7 @@ src/
 | Fase | Branch | Descripción |
 |------|--------|-------------|
 | **Fase 1** | `feat/setup-base-ui-hooks` | Instalación Base UI + utility `cn` + hooks |
-| **Fase 2** | `feat/ui-form-components` | Input, Select, Textarea, Checkbox, Switch, RadioGroup, FormField |
+| **Fase 2** | `feat/ui-form-components` | Input, Select, Textarea, Checkbox, Switch, RadioGroup, FormField + Refactorización (Field integration) |
 | **Fase 3** | `feat/ui-overlay-components` | Modal, Drawer, Popover, Menu, Tooltip, ColorPicker |
 | **Fase 4** | `feat/ui-navigation-components` | SegmentedControl, Tabs, Pagination, Breadcrumbs |
 | **Fase 5** | `feat/ui-data-display-layout` | Card, Badge, Avatar, Skeleton, Spinner, EmptyState, Progress, Accordion, Layout |
@@ -259,14 +265,14 @@ src/
 | Fase | Componentes | Tareas |
 |------|-------------|--------|
 | **Fase 1** | Instalación Base UI + Hooks | 9 |
-| **Fase 2** | Form (Input, Select, Checkbox, etc.) | 12 |
+| **Fase 2** | Form (Input, Select, Checkbox, etc.) + Refactorización | 22 |
 | **Fase 3** | Overlay (Modal, Drawer, Popover, Tooltip) | 8 |
 | **Fase 4** | Navigation (SegmentedControl, Tabs, Pagination) | 7 |
 | **Fase 5** | Data Display + Layout (Card, Badge, Container) | 19 |
 | **Fase 6** | PreviewCanvas, ZoomControls | 9 |
 | **Fase 7** | Editor de plantillas | 15 |
 | **Fase 8** | MemberCard, MonthPicker, StatsCard | 10 |
-| **TOTAL** | | **89** |
+| **TOTAL** | | **99** |
 
 ---
 
