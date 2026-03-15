@@ -29,7 +29,7 @@ const sizeClasses: Record<'sm' | 'md' | 'lg', string> = {
 };
 
 export const Select = forwardRef<HTMLButtonElement, SelectProps>(
-  ({ options, placeholder = 'Select an option', className, size = 'md', error, label, description, children, ...props }, ref) => {
+  ({ options, placeholder = 'Select an option', className, size = 'md', error, label, description, ...props }, ref) => {
     const trigger = (
       <BaseSelect.Trigger
         ref={ref}
@@ -42,7 +42,12 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
           error && 'border-red-500 focus:ring-red-500/50'
         )}
       >
-        <BaseSelect.Value placeholder={placeholder} />
+        <BaseSelect.Value placeholder={placeholder}>
+        {({ value }) => {
+          const selected = options.find((opt) => opt.value === value);
+          return selected?.label ?? value ?? placeholder;
+        }}
+      </BaseSelect.Value>
         <BaseSelect.Icon className="text-slate-400">
           <span className="material-symbols-outlined text-[20px]">expand_more</span>
         </BaseSelect.Icon>
