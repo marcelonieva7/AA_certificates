@@ -108,36 +108,40 @@ src/
 | 1.8 | Crear `usePagination` hook | Ninguna |
 | 1.9 | Crear barrel export hooks | 1.5-1.8 |
 
-### Fase 2: Form Components (12 tareas)
+### Fase 2: Form Components (22 tareas) ✅ COMPLETADA
 
 **Branch:** `feat/ui-form-components`
 
-| # | Tarea | Dependencias |
-|---|-------|--------------|
-| 2.1 | Crear `Input` (Base UI + Tailwind) | Fase 1 |
-| 2.2 | Crear `Select` | 2.1 |
-| 2.3 | Crear `Textarea` | 2.1 |
-| 2.4 | Crear `NumberInput` | 2.1 |
-| 2.5 | Crear `Checkbox` | 2.1 |
-| 2.6 | Crear `Switch` | 2.1 |
-| 2.7 | Crear `RadioGroup` | 2.1 |
-| 2.8 | Crear `FormField` (label + input + error) | 2.1-2.7 |
-| 2.9 | Crear `SearchableSelect` | 2.2 |
-| 2.10 | Crear barrel export | 2.1-2.9 |
-| 2.11 | Migrar Settings.tsx | 2.10 |
-| 2.12 | Migrar Members.tsx | 2.10 |
-| **2.13** | **Refactorizar Input con Field** | **Fase 1** |
-| **2.14** | **Refactorizar Select con Field** | **2.13** |
-| **2.15** | **Refactorizar Textarea con Field** | **2.13** |
-| **2.16** | **Refactorizar NumberInput con NumberField** | **2.13** |
-| **2.17** | **Refactorizar Checkbox con Base UI** | **2.13** |
-| **2.18** | **Refactorizar Switch con Base UI** | **2.13** |
-| **2.19** | **Refactorizar RadioGroup con Base UI** | **2.13** |
-| **2.20** | **Refactorizar FormField con Field** | **2.13** |
-| **2.21** | **Refactorizar SearchableSelect con Field** | **2.14** |
-| **2.22** | **Actualizar barrel exports** | **2.13-2.21** |
+| # | Tarea | Dependencias | Estado |
+|---|-------|--------------|--------|
+| 2.1 | Crear `Input` (Base UI + Tailwind) | Fase 1 | ✅ |
+| 2.2 | Crear `Select` | 2.1 | ✅ |
+| 2.3 | Crear `Textarea` | 2.1 | ✅ |
+| 2.4 | Crear `NumberInput` | 2.1 | ✅ |
+| 2.5 | Crear `Checkbox` | 2.1 | ✅ |
+| 2.6 | Crear `Switch` | 2.1 | ✅ |
+| 2.7 | Crear `RadioGroup` | 2.1 | ✅ |
+| 2.8 | Crear `FormField` (label + input + error) | 2.1-2.7 | ✅ |
+| 2.9 | Crear `SearchableSelect` | 2.2 | ✅ |
+| 2.10 | Crear barrel export | 2.1-2.9 | ✅ |
+| 2.11 | Migrar Settings.tsx | 2.10 | ✅ |
+| 2.12 | Migrar Members.tsx | 2.10 | ⏳ Pendiente |
+| **2.13** | **Refactorizar Input con Field** | **Fase 1** | ✅ |
+| **2.14** | **Refactorizar Select con Field** | **2.13** | ✅ |
+| **2.15** | **Refactorizar Textarea con Field** | **2.13** | ✅ |
+| **2.16** | **Refactorizar NumberInput con NumberField** | **2.13** | ✅ |
+| **2.17** | **Refactorizar Checkbox con Base UI** | **2.13** | ✅ |
+| **2.18** | **Refactorizar Switch con Base UI** | **2.13** | ✅ |
+| **2.19** | **Refactorizar RadioGroup con Base UI** | **2.13** | ✅ |
+| **2.20** | **Refactorizar FormField con Field** | **2.13** | ✅ |
+| **2.21** | **Refactorizar SearchableSelect con Field** | **2.14** | ✅ |
+| **2.22** | **Actualizar barrel exports** | **2.13-2.21** | ✅ |
 
-> **Nota:** Las tareas 2.13-2.22 refactorizan los componentes para alinearse con el Base UI Forms Handbook (https://base-ui.com/react/handbook/forms.md), integrando `Field`, `Fieldset`, y los componentes nativos de Base UI.
+> **Fase 2 completada:** 2026-03-15
+> - Todos los componentes de formulario implementados con integración de Field de Base UI
+> - Settings.tsx migrado a nuevos componentes
+> - TypeScript errors resueltos
+> - Documentación detallada en `docs/plans/phases/Phase_02_Form_Components.md` y `Phase_02_Refactor_Forms_Alignment.md`
 
 ### Fase 3: Overlay Components (8 tareas)
 | 3.2 | Crear `Drawer` | 3.1 |

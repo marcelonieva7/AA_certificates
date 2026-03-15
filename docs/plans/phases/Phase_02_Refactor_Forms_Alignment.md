@@ -4,6 +4,8 @@
 
 Este documento detalla las refactorizaciones necesarias para alinear los componentes de formulario creados en la Fase 2 con las mejores prácticas de **Base UI Forms Handbook**.
 
+> **Estado:** ✅ Fase completada (2026-03-15)
+
 **Fuente:** https://base-ui.com/react/handbook/forms.md
 
 **Referencia:** Los componentes actuales están en `src/components/ui/form/`
@@ -167,16 +169,16 @@ export function Input({ label, description, error, name, ...props }) {
 
 | # | Tarea | Dependencias | Estado |
 |---|-------|--------------|--------|
-| R1 | Refactorizar Input con Field.Root + Field.Control | Fase 1 | ⏳ |
-| R2 | Refactorizar Select con Select.Label + Field.Root | R1 | ⏳ |
-| R3 | Refactorizar Textarea con Field | R1 | ⏳ |
-| R4 | Refactorizar NumberInput con NumberField de Base UI | R1 | ⏳ |
-| R5 | Refactorizar Checkbox con Checkbox.Root de Base UI | R1 | ⏳ |
-| R6 | Refactorizar Switch con Switch.Root de Base UI | R1 | ⏳ |
-| R7 | Refactorizar RadioGroup con RadioGroup/Radio + Fieldset | R1 | ⏳ |
-| R8 | Refactorizar FormField para usar Field internamente | R1 | ⏳ |
-| R9 | Refactorizar SearchableSelect con Field.Root | R2 | ⏳ |
-| R10 | Actualizar barrel exports | R1-R9 | ⏳ |
+| R1 | Refactorizar Input con Field.Root + Field.Control | Fase 1 | ✅ Completado |
+| R2 | Refactorizar Select con Select.Label + Field.Root | R1 | ✅ Completado |
+| R3 | Refactorizar Textarea con Field | R1 | ✅ Completado |
+| R4 | Refactorizar NumberInput con NumberField de Base UI | R1 | ✅ Completado |
+| R5 | Refactorizar Checkbox con Checkbox.Root de Base UI | R1 | ✅ Completado |
+| R6 | Refactorizar Switch con Switch.Root de Base UI | R1 | ✅ Completado |
+| R7 | Refactorizar RadioGroup con RadioGroup/Radio + Fieldset | R1 | ✅ Completado |
+| R8 | Refactorizar FormField para usar Field internamente | R1 | ✅ Completado |
+| R9 | Refactorizar SearchableSelect con Field.Root | R2 | ✅ Completado |
+| R10 | Actualizar barrel exports | R1-R9 | ✅ Completado |
 
 ---
 

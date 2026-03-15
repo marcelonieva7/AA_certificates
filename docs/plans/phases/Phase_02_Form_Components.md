@@ -18,18 +18,18 @@ Esta fase implementa los componentes de formulario del design system usando **Ba
 
 | # | Tarea | Dependencias | Estado |
 |---|-------|--------------|--------|
-| 2.1 | Crear `Input` (Base UI + Tailwind) | Fase 1 | - |
-| 2.2 | Crear `Select` | 2.1 | - |
-| 2.3 | Crear `Textarea` | 2.1 | - |
-| 2.4 | Crear `NumberInput` | 2.1 | - |
-| 2.5 | Crear `Checkbox` | 2.1 | - |
-| 2.6 | Crear `Switch` | 2.1 | - |
-| 2.7 | Crear `RadioGroup` | 2.1 | - |
-| 2.8 | Crear `FormField` (label + input + error) | 2.1-2.7 | - |
-| 2.9 | Crear `SearchableSelect` | 2.2 | - |
-| 2.10 | Crear barrel export | 2.1-2.9 | - |
-| 2.11 | Migrar Settings.tsx | 2.10 | - |
-| 2.12 | Migrar Members.tsx | 2.10 | - |
+| 2.1 | Crear `Input` (Base UI + Tailwind) | Fase 1 | ✅ Completado |
+| 2.2 | Crear `Select` | 2.1 | ✅ Completado |
+| 2.3 | Crear `Textarea` | 2.1 | ✅ Completado |
+| 2.4 | Crear `NumberInput` | 2.1 | ✅ Completado |
+| 2.5 | Crear `Checkbox` | 2.1 | ✅ Completado |
+| 2.6 | Crear `Switch` | 2.1 | ✅ Completado |
+| 2.7 | Crear `RadioGroup` | 2.1 | ✅ Completado |
+| 2.8 | Crear `FormField` (label + input + error) | 2.1-2.7 | ✅ Completado |
+| 2.9 | Crear `SearchableSelect` | 2.2 | ✅ Completado |
+| 2.10 | Crear barrel export | 2.1-2.9 | ✅ Completado |
+| 2.11 | Migrar Settings.tsx | 2.10 | ✅ Completado |
+| 2.12 | Migrar Members.tsx | 2.10 | ⏳ Pendiente |
 
 ## Estructura de Archivos
 
