@@ -1,54 +1,59 @@
 'use client';
 
+import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
+import { Field } from '@base-ui/react/field';
 import { cn } from '@/lib/utils';
-import { forwardRef, useId } from 'react';
+import { forwardRef } from 'react';
 
-interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
+interface CheckboxProps extends Omit<React.ComponentProps<typeof BaseCheckbox.Root>, 'className'> {
   label?: string;
+  description?: string;
+  error?: string;
+  name?: string;
   className?: string;
-  error?: boolean;
 }
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
-  ({ label, className, error, checked, ...props }, ref) => {
-    const id = useId();
-
+  ({ label, className, error, description, name, ...props }, ref) => {
     return (
-      <label htmlFor={id} className={cn('flex items-center gap-2 cursor-pointer', className)}>
-        <div className="relative">
-          <input
+      <Field.Root name={name} invalid={!!error} className={cn('flex flex-col gap-1', className)}>
+        <Field.Label className="flex items-center gap-2 cursor-pointer">
+          <BaseCheckbox.Root
             ref={ref}
-            id={id}
-            type="checkbox"
-            checked={checked}
-            className="peer sr-only"
-            {...props}
-          />
-          <div
             className={cn(
               'w-5 h-5 rounded border-2 transition-colors flex items-center justify-center',
-              'peer-checked:bg-primary peer-checked:border-primary',
               'bg-transparent border-slate-300 dark:border-slate-600',
-              'peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50',
-              'peer-checked:bg-white dark:peer-checked:bg-[#131d26]',
+              'data-[checked]:bg-primary data-[checked]:border-primary',
+              'focus:outline-none focus:ring-2 focus:ring-primary/50',
+              'data-[checked]:bg-white dark:data-[checked]:bg-[#131d26]',
               error && 'border-red-500',
               props.disabled && 'opacity-50 cursor-not-allowed'
             )}
+            {...props}
           >
-            <span className={cn(
-              "material-symbols-outlined text-[16px] text-white",
-              checked ? "opacity-100" : "opacity-0"
-            )}>
-              check
+            <BaseCheckbox.Indicator className="text-white dark:text-white">
+              <span className="material-symbols-outlined text-[16px]">check</span>
+            </BaseCheckbox.Indicator>
+          </BaseCheckbox.Root>
+          {label && (
+            <span className="text-sm text-slate-700 dark:text-slate-200 select-none">
+              {label}
+              {props.required && <span className="text-red-500 ml-0.5">*</span>}
             </span>
-          </div>
-        </div>
-        {label && (
-          <span className="text-sm text-slate-700 dark:text-slate-200 select-none">
-            {label}
-          </span>
+          )}
+        </Field.Label>
+        {description && !error && (
+          <Field.Description className="text-xs text-slate-500 dark:text-slate-400 ml-7">
+            {description}
+          </Field.Description>
         )}
-      </label>
+        {error && (
+          <Field.Error className="text-xs text-red-500 flex items-center gap-1 ml-7">
+            <span className="material-symbols-outlined text-[14px]">error</span>
+            {error}
+          </Field.Error>
+        )}
+      </Field.Root>
     );
   }
 );

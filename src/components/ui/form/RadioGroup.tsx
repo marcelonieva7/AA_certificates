@@ -1,7 +1,11 @@
 'use client';
 
+import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
+import { Radio } from '@base-ui/react/radio';
+import { Field } from '@base-ui/react/field';
+import { Fieldset } from '@base-ui/react/fieldset';
 import { cn } from '@/lib/utils';
-import { forwardRef, useId } from 'react';
+import { forwardRef } from 'react';
 
 interface RadioOption {
   value: string;
@@ -9,78 +13,85 @@ interface RadioOption {
   disabled?: boolean;
 }
 
-interface RadioGroupProps extends Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, 'onChange'> {
+interface RadioGroupProps {
   options: RadioOption[];
   name?: string;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   label?: string;
-  error?: boolean;
+  description?: string;
+  error?: string;
   className?: string;
   direction?: 'horizontal' | 'vertical';
+  required?: boolean;
+  disabled?: boolean;
 }
 
-export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
-  ({ options, name, value, defaultValue, onValueChange, label, error, className, direction = 'vertical', ...props }, ref) => {
-    const id = useId();
-    const groupName = name || id;
-
+export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
+  ({ options, name, value, defaultValue, onValueChange, label, description, error, className, direction = 'vertical', required, disabled }, _ref) => {
     return (
-      <fieldset
-        ref={ref}
-        className={cn('space-y-2', className)}
-        {...props}
-      >
-        {label && (
-          <legend className="text-sm font-medium text-slate-700 dark:text-slate-200">
-            {label}
-          </legend>
-        )}
-        <div
-          className={cn(
-            'flex gap-4',
-            direction === 'vertical' ? 'flex-col' : 'flex-row flex-wrap'
-          )}
-        >
-          {options.map((option) => (
-            <label
-              key={option.value}
+      <Field.Root name={name} invalid={!!error} className={cn('flex flex-col gap-1.5', className)}>
+        <Fieldset.Root
+          render={
+            <BaseRadioGroup
+              value={value}
+              defaultValue={defaultValue}
+              onValueChange={(val) => onValueChange?.(val as string)}
               className={cn(
-                'flex items-center gap-2 cursor-pointer',
-                option.disabled && 'opacity-50 cursor-not-allowed'
+                'flex gap-4',
+                direction === 'vertical' ? 'flex-col' : 'flex-row flex-wrap'
               )}
-            >
-              <div className="relative">
-                <input
-                  type="radio"
-                  name={groupName}
+              disabled={disabled}
+            />
+          }
+        >
+          {label && (
+            <Fieldset.Legend className="text-sm font-medium text-slate-700 dark:text-slate-200">
+              {label}
+              {required && <span className="text-red-500 ml-0.5">*</span>}
+            </Fieldset.Legend>
+          )}
+          {options.map((option) => (
+            <Field.Item key={option.value}>
+              <Field.Label
+                className={cn(
+                  'flex items-center gap-2 cursor-pointer',
+                  option.disabled && 'opacity-50 cursor-not-allowed'
+                )}
+              >
+                <Radio.Root
                   value={option.value}
-                  checked={value === option.value}
-                  defaultChecked={defaultValue === option.value}
-                  onChange={(e) => onValueChange?.(e.target.value)}
                   disabled={option.disabled}
-                  className="peer sr-only"
-                />
-                <div
                   className={cn(
                     'w-5 h-5 rounded-full border-2 transition-colors flex items-center justify-center',
                     'border-slate-300 dark:border-slate-600',
-                    'peer-checked:border-primary',
-                    'peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50',
+                    'data-[checked]:border-primary',
+                    'focus:outline-none focus:ring-2 focus:ring-primary/50',
                     error && 'border-red-500'
                   )}
                 >
-                  <div className="w-2.5 h-2.5 rounded-full bg-primary" />
-                </div>
-              </div>
-              <span className="text-sm text-slate-700 dark:text-slate-200 select-none">
-                {option.label}
-              </span>
-            </label>
+                  <Radio.Indicator className="w-2.5 h-2.5 rounded-full bg-primary" />
+                </Radio.Root>
+                <span className="text-sm text-slate-700 dark:text-slate-200 select-none">
+                  {option.label}
+                </span>
+              </Field.Label>
+            </Field.Item>
           ))}
-        </div>
-      </fieldset>
+        </Fieldset.Root>
+        {description && !error && (
+          <Field.Description className="text-xs text-slate-500 dark:text-slate-400">
+            {description}
+          </Field.Description>
+        )}
+        {error && (
+          <Field.Error className="text-xs text-red-500 flex items-center gap-1">
+            <span className="material-symbols-outlined text-[14px]">error</span>
+            {error}
+          </Field.Error>
+        )}
+      </Field.Root>
     );
   }
 );

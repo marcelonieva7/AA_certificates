@@ -169,7 +169,7 @@ const Settings: React.FC = () => {
                                 <span className="text-sm font-medium text-slate-900 dark:text-white">Modo Oscuro</span>
                                 <span className="text-xs text-slate-500">Ajusta la interfaz para reducir la fatiga visual.</span>
                             </div>
-                            <Switch checked={isDarkMode} onChange={handleDarkModeToggle} />
+                            <Switch checked={isDarkMode} onCheckedChange={handleDarkModeToggle} />
                         </div>
                         <div>
                             <div className="flex flex-col gap-1 mb-3">
@@ -217,11 +217,10 @@ const Settings: React.FC = () => {
                     </div>
                     <div className="p-6 space-y-6">
 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <FormField
-            label="Nombre del Grupo"
-            htmlFor="groupName"
-            required
-          >
+<FormField
+              label="Nombre del Grupo"
+              required
+            >
             <Input
               id="settings-groupName"
               name="groupName"
