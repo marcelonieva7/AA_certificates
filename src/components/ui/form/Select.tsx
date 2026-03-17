@@ -42,12 +42,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
           error && 'border-red-500 focus:ring-red-500/50'
         )}
       >
-        <BaseSelect.Value placeholder={placeholder}>
-        {({ value }) => {
-          const selected = options.find((opt) => opt.value === value);
-          return selected?.label ?? value ?? placeholder;
-        }}
-      </BaseSelect.Value>
+        <BaseSelect.Value placeholder={placeholder} />
         <BaseSelect.Icon className="text-slate-400">
           <span className="material-symbols-outlined text-[20px]">expand_more</span>
         </BaseSelect.Icon>
@@ -99,7 +94,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
             {props.required && <span className="text-red-500 ml-0.5">*</span>}
           </Field.Label>
         )}
-        <BaseSelect.Root {...props}>
+        <BaseSelect.Root {...props} items={options as any}>
           {trigger}
           {popup}
         </BaseSelect.Root>
