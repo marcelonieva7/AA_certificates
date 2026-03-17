@@ -94,7 +94,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
             {props.required && <span className="text-red-500 ml-0.5">*</span>}
           </Field.Label>
         )}
-        <BaseSelect.Root {...props} items={options as any}>
+        <BaseSelect.Root {...props} items={options}>
           {trigger}
           {popup}
         </BaseSelect.Root>

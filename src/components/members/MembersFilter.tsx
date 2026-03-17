@@ -20,6 +20,21 @@ type MembersFilterProps = {
 
 }
 
+const MONTH_OPTIONS = [
+  { value: '01', label: 'Enero' },
+  { value: '02', label: 'Febrero' },
+  { value: '03', label: 'Marzo' },
+  { value: '04', label: 'Abril' },
+  { value: '05', label: 'Mayo' },
+  { value: '06', label: 'Junio' },
+  { value: '07', label: 'Julio' },
+  { value: '08', label: 'Agosto' },
+  { value: '09', label: 'Septiembre' },
+  { value: '10', label: 'Octubre' },
+  { value: '11', label: 'Noviembre' },
+  { value: '12', label: 'Diciembre' },
+]
+
 export const MembersFilter: React.FC<MembersFilterProps> = ({ members, filters, filtersActions }) => {
   const [search, setSearch] = useState('')
   const { setSearchTerm, setMonth, setCurrentWeek, setYear, resetFilters } = filtersActions
@@ -67,31 +82,18 @@ export const MembersFilter: React.FC<MembersFilterProps> = ({ members, filters, 
           </button>
 <div className="h-6 w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
         <Select
-          value={filters.month}
+          value={filters.month === 'all' ? null : filters.month}
           onValueChange={(val) => setMonth(val || 'all')}
-          size="sm"
-          options={[
-            { value: 'all', label: 'Meses' },
-            { value: '01', label: 'Enero' },
-            { value: '02', label: 'Febrero' },
-            { value: '03', label: 'Marzo' },
-            { value: '04', label: 'Abril' },
-            { value: '05', label: 'Mayo' },
-            { value: '06', label: 'Junio' },
-            { value: '07', label: 'Julio' },
-            { value: '08', label: 'Agosto' },
-            { value: '09', label: 'Septiembre' },
-            { value: '10', label: 'Octubre' },
-            { value: '11', label: 'Noviembre' },
-            { value: '12', label: 'Diciembre' },
-          ]}
+          size="md"
+          placeholder="Mes"
+          options={MONTH_OPTIONS}
         />
         <Select
-          value={filters.year}
+          value={filters.year === 'all' ? null : filters.year}
           onValueChange={(val) => setYear(val || 'all')}
-          size="sm"
+          size="md"
+          placeholder="Año"
           options={[
-            { value: 'all', label: 'Años' },
             ...availableYears.map(year => ({
               value: year,
               label: year === '0000' ? 'Sin Año' : year
@@ -107,7 +109,7 @@ export const MembersFilter: React.FC<MembersFilterProps> = ({ members, filters, 
         </div>
 
 <div className="w-full md:w-64 relative">
-        <span className="material-symbols-outlined absolute left-3 top-2.5 text-slate-400">search</span>
+        <span className="material-symbols-outlined absolute left-3 top-4.5 text-slate-400">search</span>
         <Input
           className="block pl-10 pr-3 py-2 focus:ring-2"
           placeholder="Buscar por nombre..."
