@@ -7,3 +7,4 @@ export { Switch } from './Switch';
 export { RadioGroup } from './RadioGroup';
 export { FormField } from './FormField';
 export { SearchableSelect } from './SearchableSelect';
+export { Combobox, type ComboboxOption, type ComboboxProps } from './Combobox';
