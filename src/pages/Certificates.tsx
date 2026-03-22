@@ -8,6 +8,7 @@ import { useMember } from '@/hooks/members/useMembers';
 import { useSetting } from '@/hooks/useSettings';
 import { useTemplate } from '@/hooks/useTemplates';
 import { useToast } from '@/hooks/useToast';
+import { Combobox, type ComboboxOption } from '@/components/ui/form';
 
 import type { Member } from '@/types';
 
@@ -16,7 +17,8 @@ const Certificates: React.FC = () => {
     const { members } = useMember()
     const { templates: certTemplates } = useTemplate({ type: 'certificate' })
     const [groupName] = useSetting('groupName')
-    const [selectedMemberId, setSelectedMemberId] = useState<string>('');
+    const [currentMember, setCurrentMember] = useState<Member | null>(null);
+    const [selectedComboboxValue, setSelectedComboboxValue] = useState<ComboboxOption | null>(null);
     const [imgStatus, setImgStatus] = useState<ImgStatus>("loading");
     const [selectedTemplateId, setSelectedTemplateId] = useState<string>('');
     const [years, setYears] = useState(1);
@@ -36,11 +38,6 @@ const Certificates: React.FC = () => {
     const dragStart = useRef({ x: 0, y: 0 });
     const previewContainerRef = useRef<HTMLDivElement>(null);
 
-    // Searchable Dropdown State
-    const [searchTerm, setSearchTerm] = useState('');
-    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-    const dropdownRef = useRef<HTMLDivElement>(null);
-
     // Download State
     const printRef = useRef<HTMLDivElement>(null);
     const [downloadFormat, setDownloadFormat] = useState<'png' | 'jpg' | 'pdf'>('png');
@@ -56,22 +53,15 @@ const Certificates: React.FC = () => {
             const memberIdStr = location.state.selectedMemberId.toString();
             const foundMember = members.find(mem => mem.id?.toString() === memberIdStr);
             if (foundMember) {
-                updateMemberSelection(memberIdStr, foundMember);
+                setCurrentMember(foundMember);
+                setSelectedComboboxValue({
+                    value: memberIdStr,
+                    label: foundMember.name,
+                });
+                updateMemberSelection(foundMember);
             }
         }
     }, [location, members])
-
-    // Click outside listener to close dropdown
-    useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-                setIsDropdownOpen(false);
-            }
-        };
-        document.addEventListener('mousedown', handleClickOutside);
-
-        return () => document.removeEventListener('mousedown', handleClickOutside);
-    }, [])
 
     useEffect(() => {
         if (certTemplates.length > 0) {
@@ -87,36 +77,23 @@ const Certificates: React.FC = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedTemplate, activeTab]);
 
-    const updateMemberSelection = (id: string, m: Member) => {
-        setSelectedMemberId(id);
-        setSearchTerm(m.name);
+    const updateMemberSelection = (member: Member) => {
+        setCurrentMember(member);
+        setSelectedComboboxValue({
+            value: member.id?.toString() || '',
+            label: member.name,
+        });
 
-        const isYearLess = m.sobrietyDate.startsWith('0000');
+        const isYearLess = member.sobrietyDate.startsWith('0000');
         setHasYear(!isYearLess);
 
         if (isYearLess) {
             setYears(0);
         } else {
-            const start = new Date(m.sobrietyDate);
+            const start = new Date(member.sobrietyDate);
             const now = new Date();
             const diff = now.getFullYear() - start.getFullYear();
             setYears(diff > 0 ? diff : 1);
-        }
-    };
-
-    const handleSelectMember = (m: Member) => {
-        if (m.id) {
-            updateMemberSelection(m.id.toString(), m);
-            setIsDropdownOpen(false);
-        }
-    };
-
-    const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const value = e.target.value;
-        setSearchTerm(value);
-        setIsDropdownOpen(true);
-        if (value === '') {
-            setSelectedMemberId('');
         }
     };
 
@@ -220,12 +197,12 @@ const Certificates: React.FC = () => {
         /* setIsLoadingImg(true) */
     }
 
-    const currentMember = members.find(m => m.id?.toString() === selectedMemberId);
     const memberName = currentMember ? currentMember.name : "Nombre Miembro";
 
-    const filteredMembers = members.filter(m =>
-        m.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    const memberOptions: ComboboxOption[] = members.map((m) => ({
+        value: `${m.id}`,
+        label: m.name,
+    }));    
 
     return (
         <div className="flex-1 flex flex-col lg:flex-row h-full overflow-hidden">
@@ -258,45 +235,31 @@ const Certificates: React.FC = () => {
                     <hr className="border-gray-100 dark:border-gray-700" />
 
                     <div className="flex flex-col gap-4">
-                        <div className="flex flex-col gap-1.5 relative" ref={dropdownRef}>
-                            <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Buscar Miembro</span>
-                            <div className="relative">
-                                <input
-                                    type="text"
-                                    value={searchTerm}
-                                    onChange={handleSearchChange}
-                                    onFocus={() => setIsDropdownOpen(true)}
-                                    placeholder="Escribe para buscar..."
-                                    className="w-full rounded-lg border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 py-3 pl-3 pr-10 text-sm focus:border-primary focus:ring-primary dark:text-white"
-                                />
-                                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none material-symbols-outlined text-[20px]">
-                                    {isDropdownOpen ? 'arrow_drop_up' : 'arrow_drop_down'}
-                                </span>
-                            </div>
-
-                            {isDropdownOpen && (
-                                <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-xl max-h-60 overflow-y-auto z-50">
-                                    {filteredMembers.length > 0 ? (
-                                        filteredMembers.map(m => (
-                                            <button
-                                                key={m.id}
-                                                onClick={() => handleSelectMember(m)}
-                                                className="w-full text-left px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors border-b border-slate-50 dark:border-slate-700/50 last:border-0 flex items-center justify-between"
-                                            >
-                                                <span className="text-sm font-medium text-slate-900 dark:text-white">{m.name}</span>
-                                                {m.id?.toString() === selectedMemberId && (
-                                                    <span className="material-symbols-outlined text-primary text-[18px]">check</span>
-                                                )}
-                                            </button>
-                                        ))
-                                    ) : (
-                                        <div className="px-4 py-3 text-sm text-slate-500 text-center">No se encontraron resultados</div>
-                                    )}
-                                </div>
-                            )}
-                        </div>
-
-                        <label className="flex flex-col gap-1.5">
+                    <Combobox
+                            options={memberOptions}
+                            name="member"
+                            label="Buscar Miembro"
+                            placeholder="Escribe para buscar..."
+                            value={selectedComboboxValue || undefined}
+                            onValueChange={(newValue) => {
+                                if (newValue) {
+                                    const member = members.find(m => m.id?.toString() === newValue.value);
+                                    if (member) {
+                                        updateMemberSelection(member);
+                                    }
+                                } else {
+                                    setCurrentMember(null);
+                                    setSelectedComboboxValue(null);
+                                }
+                            }}
+                            filter={(itemValue, query) => {
+                                const lowerQuery = query.toLowerCase();
+                                return itemValue.label.toLowerCase().includes(lowerQuery) ||
+                                       itemValue.value.toLowerCase().includes(lowerQuery);
+                            }}
+                            autoHighlight
+                        />
+<label className="flex flex-col gap-1.5">
                             <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Plantilla</span>
                             <select onChange={handleTemplateChange} value={selectedTemplateId} className="w-full rounded-lg border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 py-3 px-3 text-sm focus:border-primary focus:ring-primary">
                                 {certTemplates.map(t => (
@@ -352,7 +315,7 @@ const Certificates: React.FC = () => {
                             </div>
                             <button
                                 onClick={handleDownload}
-                                disabled={isDownloading || !selectedTemplate || !isLoaded || !selectedMemberId}
+                                disabled={isDownloading || !selectedTemplate || !isLoaded || !currentMember}
                                 className="flex items-center justify-center gap-2 w-full bg-primary hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3 px-6 rounded-lg transition-all shadow-md"
                             >
                                 {isDownloading ? (
