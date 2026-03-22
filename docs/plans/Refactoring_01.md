@@ -108,7 +108,7 @@ src/
 | 1.8 | Crear `usePagination` hook | Ninguna |
 | 1.9 | Crear barrel export hooks | 1.5-1.8 |
 
-### Fase 2: Form Components (22 tareas) ✅ COMPLETADA
+### Fase 2: Form Components (23 tareas) ✅ COMPLETADA
 
 **Branch:** `feat/ui-form-components`
 
@@ -136,11 +136,15 @@ src/
 | **2.20** | **Refactorizar FormField con Field** | **2.13** | ✅ |
 | **2.21** | **Refactorizar SearchableSelect con Field** | **2.14** | ✅ |
 | **2.22** | **Actualizar barrel exports** | **2.13-2.21** | ✅ |
+| **2.23** | **Crear Combobox componente** | **2.13** | ✅ |
+| **2.24** | **Migrar Certificates.tsx a Combobox** | **2.23** | ✅ |
 
 > **Fase 2 completada:** 2026-03-15
 > - Todos los componentes de formulario implementados con integración de Field de Base UI
 > - Settings.tsx migrado a nuevos componentes
-> - TypeScript errors resueltos
+> - **Combobox** componente creado con Base UI para búsqueda/filtering
+> - Certificates.tsx migrado a usar **Combobox** (reemplazando dropdown personalizado)
+> - TypeScript errors verificados y resueltos para nuevos componentes
 > - Documentación detallada en `docs/plans/phases/Phase_02_Form_Components.md` y `Phase_02_Refactor_Forms_Alignment.md`
 
 ### Fase 3: Overlay Components (8 tareas)

@@ -27,6 +27,7 @@ Este documento detalla las refactorizaciones necesarias para alinear los compone
 | RadioGroup.tsx | ✅ Creado | No usa `RadioGroup`/`Radio` de Base UI ni `Fieldset` | Alta |
 | FormField.tsx | ✅ Creado | Wrapper genérico que no aprovecha `Field` | Media |
 | SearchableSelect.tsx | ✅ Creado | Sin integración con `Field` | Media |
+| Combobox.tsx | ✅ Creado | Nuevo componente con Base UI | N/A |
 
 ---
 
@@ -157,7 +158,74 @@ export function Input({ label, description, error, name, ...props }) {
 
 ---
 
-### R10: index.ts - Actualizar exports
+### R10: Combobox.tsx - Nuevo Componente con Base UI
+
+**Estado:** ✅ Completado (2026-03-18)
+
+**Descripción:**
+- Nuevo componente creado con `@base-ui/react/combobox`
+- Reemplaza implementaciones manuales de searchable dropdown
+- Integra con `Field` de Base UI para validación y accesibilidad
+
+**Componentes de Base UI utilizados:**
+- `Combobox.Root` - Contenedor principal con props para control de estado
+- `Combobox.Input` - Input con funcionalidad de búsqueda nativa
+- `Combobox.Icon` - Icono del trigger (flecha expandir/cerrar)
+- `Combobox.Portal` - Portal para correct layering
+- `Combobox.Backdrop` - Overlay de fondo
+- `Combobox.Positioner` - Posicionador del popup
+- `Combobox.Popup` - Popup contenedor con estilos
+- `Combobox.Empty` - Mensaje cuando no hay opciones
+- `Combobox.List` - Lista de opciones con render prop
+- `Combobox.Item` - Opción individual
+- `Combobox.ItemIndicator` - Indicador de selección (checkmark)
+
+**Props principais:**
+```tsx
+interface ComboboxProps extends Omit<ComboboxRootProps<string, false>, 'className' | 'children'> {
+  options: ComboboxOption[];
+  placeholder?: string;
+  size?: 'sm' | 'md' | 'lg';
+  error?: string;
+  label?: string;
+  description?: string;
+  itemToString?: (value: string) => string;
+}
+```
+
+**Integración con Field:**
+```tsx
+<Field.Root name={name} invalid={!!error}>
+  <Field.Label />
+  <BaseCombobox.Root items={options}>
+    <BaseCombobox.Input />
+    <BaseCombobox.Portal>
+      {/* Popup con List y Items */}
+    </BaseCombobox.Portal>
+  </BaseCombobox.Root>
+  <Field.Description />
+  <Field.Error />
+</Field.Root>
+```
+
+**Uso en Certificates.tsx:**
+- Reemplaza dropdown personalizado con ~50 líneas de código manual
+- Filtrado implementado via prop `filter` de Base UI
+- Manejo de estado simplificado (usa `onValueChange` directamente)
+- Eliminados: `searchTerm`, `isDropdownOpen`, `dropdownRef` states
+- Eliminados: `handleSearchChange`, `handleSelectMember` handlers
+- Eliminado: `useEffect` para click outside listener
+
+**Ventajas sobre implementación manual:**
+1. Accesibilidad nativa - ARIA labels y keyboard navigation
+2. Portal con backdrop - Layering correcto sin hacks de z-index
+3. Filtrado automático - No necesita implementación manual
+4. Menos código - ~120 lines vs ~177 lines (SearchableSelect)
+5. Consistencia - Usa mismos patrones que Select.tsx
+
+---
+
+### R11: index.ts - Actualizar exports
 
 **Cambios necesarios:**
 - Verificar que todos los exports sean correctos
@@ -178,7 +246,9 @@ export function Input({ label, description, error, name, ...props }) {
 | R7 | Refactorizar RadioGroup con RadioGroup/Radio + Fieldset | R1 | ✅ Completado |
 | R8 | Refactorizar FormField para usar Field internamente | R1 | ✅ Completado |
 | R9 | Refactorizar SearchableSelect con Field.Root | R2 | ✅ Completado |
-| R10 | Actualizar barrel exports | R1-R9 | ✅ Completado |
+| R10 | Crear Combobox con Base UI | R2 | ✅ Completado |
+| R11 | Refactorizar Certificates.tsx con Combobox | R10 | ✅ Completado |
+| R12 | Actualizar barrel exports | R1-R11 | ✅ Completado |
 
 ---
 
@@ -262,7 +332,8 @@ function MyForm() {
 - Base UI Checkbox: https://base-ui.com/react/components/checkbox
 - Base UI Switch: https://base-ui.com/react/components/switch
 - Base UI Radio Group: https://base-ui.com/react/components/radio-group
+- Base UI Combobox: https://base-ui.com/react/components/combobox
 
 ---
 
-*Documento actualizado: 2026-03-13*
+*Documento actualizado: 2026-03-18*
