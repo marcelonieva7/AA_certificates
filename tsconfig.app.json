@@ -39,7 +39,5 @@
     "src",
     "tests"
   ],
-  "exclude": [
-    "src/**/__mocks__"
-  ]
+  "exclude": []
 }
