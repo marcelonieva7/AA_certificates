@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen, waitFor } from '../../utils/renderWithProviders'
+import { render, screen, waitFor } from '../../utils'
 import { FormError } from '@/components/UI/FormError'
 import React from 'react'
 import type { FieldError } from 'react-hook-form'

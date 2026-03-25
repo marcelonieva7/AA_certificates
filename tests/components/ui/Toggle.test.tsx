@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '../../utils/renderWithProviders'
+import { render, screen } from '../../utils'
 import { Toggle } from '@/components/UI/Toggle'
 import userEvent from '@testing-library/user-event'
 

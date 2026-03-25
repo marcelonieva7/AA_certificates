@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen } from '../../utils/renderWithProviders'
+import { render, screen } from '../../utils'
 import userEvent from '@testing-library/user-event'
 import { createMockMember } from '../../utils/mockMembers'
 import { MembersFilter } from '@/components/members/MembersFilter'

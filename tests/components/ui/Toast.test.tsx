@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, waitFor, act } from '../../utils/renderWithProviders'
+import { render, screen, waitFor, act } from '../../utils'
 import { ToastProvider } from '@/components/UI/Toast'
 import { ToastContext } from '@/context/toast-context'
 import React, { useContext } from 'react'
