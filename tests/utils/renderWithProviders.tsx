@@ -1,9 +1,9 @@
-import React from 'react'
-import { render, RenderOptions } from '@testing-library/react'
+import { render, type RenderOptions } from '@testing-library/react'
 import { renderHook } from '@testing-library/react'
+import { createElement, Fragment } from 'react'
 
 const AllProviders = ({ children }: { children: React.ReactNode }) => {
-  return React.createElement(React.Fragment, null, children)
+  return createElement(Fragment, null, children)
 }
 
 export function renderWithProviders(

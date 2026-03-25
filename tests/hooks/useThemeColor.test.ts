@@ -35,7 +35,7 @@ describe('useThemeColor', () => {
     })
 
     // Mock document.documentElement.style methods
-    const originalSetProperty = document.documentElement.style.setProperty
+    // const originalSetProperty = document.documentElement.style.setProperty
     vi.spyOn(document.documentElement.style, 'setProperty').mockImplementation(() => {})
   })
 

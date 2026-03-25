@@ -102,14 +102,14 @@ describe('MemberForm', () => {
 
       // Wait for month/day to appear (they're in motion animation)
       await waitFor(() => {
-        expect(screen.getByText((content, element) => {
+        expect(screen.getByText((_content, element) => {
           return element?.textContent === 'Mes'
         })).toBeInTheDocument()
       })
 
       // Select month and day using getByText for labels, then find the associated select
-      const monthLabel = screen.getByText((content, element) => element?.textContent === 'Mes')
-      const dayLabel = screen.getByText((content, element) => element?.textContent === 'Día')
+      const monthLabel = screen.getByText((_content, element) => element?.textContent === 'Mes')
+      const dayLabel = screen.getByText((_content, element) => element?.textContent === 'Día')
       const monthSelect = monthLabel.nextElementSibling as HTMLSelectElement
       const daySelect = dayLabel.nextElementSibling as HTMLSelectElement
       await user.selectOptions(monthSelect, '03')

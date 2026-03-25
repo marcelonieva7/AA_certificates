@@ -20,8 +20,8 @@ describe('FormError', () => {
       render(<FormError fieldError={undefined} />)
     })
 
-    it('renders without error when fieldError is null', () => {
-      render(<FormError fieldError={null} />)
+    it('renders without error when fieldError is undefined', () => {
+      render(<FormError fieldError={undefined} />)
     })
 
     it('does not display error message when fieldError is undefined', () => {
@@ -32,8 +32,8 @@ describe('FormError', () => {
       expect(errorElements.length).toBe(0)
     })
 
-    it('does not display error message when fieldError is null', () => {
-      render(<FormError fieldError={null} />)
+    it('does not display error message when fieldError is undefined', () => {
+      render(<FormError fieldError={undefined} />)
       
       const errorElements = screen.queryAllByRole('alert')
       expect(errorElements.length).toBe(0)

@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from 'vitest'
 import { renderHook } from '@testing-library/react'
-import React from 'react'
 import { useToast } from '@/hooks/useToast'
 import { ToastContext } from '@/context/toast-context'
+import { createElement } from 'react'
 
 describe('useToast', () => {
   // Create mock toast actions
@@ -17,7 +17,7 @@ describe('useToast', () => {
 
   const createWrapper = (actions = mockToastActions) => {
     return ({ children }: { children: React.ReactNode }) => {
-      return React.createElement(ToastContext.Provider, {
+      return createElement(ToastContext.Provider, {
         value: actions,
         children,
       })

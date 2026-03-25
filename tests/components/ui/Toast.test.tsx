@@ -17,6 +17,8 @@ vi.mock('motion/react', () => ({
 // Test component to interact with Toast
 const TestToastConsumer = () => {
   const toast = useContext(ToastContext)
+
+  if (!toast) throw new Error('No toast present')
   
   return (
     <div>

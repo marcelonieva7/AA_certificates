@@ -1,8 +1,8 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { renderHook } from '@testing-library/react'
-import React from 'react'
 import { useDB } from '@/hooks/useDB'
 import { DBContext } from '@/context/db-context'
+import { createElement } from 'react'
 
 describe('useDB', () => {
   // Create a mock database
@@ -16,7 +16,7 @@ describe('useDB', () => {
 
   const createWrapper = (db: IDBDatabase | null = mockDB) => {
     return ({ children }: { children: React.ReactNode }) => {
-      return React.createElement(DBContext.Provider, {
+      return createElement(DBContext.Provider, {
         value: db ? { db } : null,
         children,
       })

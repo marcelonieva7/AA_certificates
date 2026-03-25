@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '../../utils/renderWithProviders'
 import userEvent from '@testing-library/user-event'
 import { createMockMember } from '../../utils/mockMembers'
@@ -258,7 +258,7 @@ describe('MemberCalendar', () => {
   describe('total count', () => {
     it('shows correct total count of members in the month', () => {
       const currentMonth = (new Date().getMonth() + 1).toString().padStart(2, '0')
-      const currentDate = new Date().getDate().toString().padStart(2, '0')
+      //const _currentDate = new Date().getDate().toString().padStart(2, '0')
 
       const members = [
         createMockMember({ id: 1, name: 'Current Month Member', sobrietyDate: `0000-${currentMonth}-15` }),
