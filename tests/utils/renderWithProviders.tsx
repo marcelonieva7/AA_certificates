@@ -1,4 +1,3 @@
-/* eslint-disable react-refresh/only-export-components */
 import { render as rtlRender, type RenderOptions } from '@testing-library/react'
 import { renderHook as rtlRenderHook } from '@testing-library/react'
 import type { ReactElement, ReactNode } from 'react'
