@@ -28,3 +28,5 @@ dist-ssr
 /.zed
 
 /.opencode
+
+/.playwright-cli
