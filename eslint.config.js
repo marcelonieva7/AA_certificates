@@ -37,10 +37,4 @@ globalIgnores(['dist']),
     'react-refresh/only-export-components': 'off',
   },
 },
-{
-  files: ['src/components/ui/overlay/**/*.tsx'],
-  rules: {
-    'react-refresh/only-export-components': 'off',
-  },
-},
 ])
