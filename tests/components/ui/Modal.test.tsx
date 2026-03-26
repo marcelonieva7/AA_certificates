@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, waitFor } from '../../utils/renderWithProviders'
+import { render, screen, waitFor } from '../../utils'
 import { ModalProvider } from '@/components/UI/Modal'
 import { ModalContext } from '@/context/modal-context'
 import React, { useContext } from 'react'
@@ -17,7 +17,9 @@ vi.mock('motion/react', () => ({
 
 // Test component to interact with Modal
 const TestModalConsumer = () => {
-  const { open, close } = useContext(ModalContext)
+  const modal = useContext(ModalContext)
+  if (!modal) throw new Error ('No modal provided')
+  const { close, open } = modal
   
   return (
     <div>
@@ -144,7 +146,9 @@ describe('Modal', () => {
   describe('variant options', () => {
     it('renders modal with custom confirm text', async () => {
       const TestCustomConfirm = () => {
-        const { open } = React.useContext(ModalContext)
+        const modal = React.useContext(ModalContext)
+        if (!modal) throw new Error ('No modal provided')
+        const { open } = modal
         return (
           <button data-testid="open-custom" onClick={() => open({ 
             title: 'Custom Confirm', 

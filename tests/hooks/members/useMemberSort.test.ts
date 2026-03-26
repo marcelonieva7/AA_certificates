@@ -183,7 +183,7 @@ describe('useMemberSort', () => {
       const { result } = renderHook(() => useMemberSort())
 
       const firstSetSortConfig = result.current.setSortConfig
-      const firstGetSortIcon = result.current.getSortIcon
+      // const firstGetSortIcon = result.current.getSortIcon
 
       act(() => {
         result.current.handleSort('name')
