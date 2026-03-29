@@ -1,6 +1,8 @@
 import { useCallback } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 
+import { Avatar, Badge, EmptyStateNoResults } from '@/components/ui/data-display';
+import { Menu } from '@/components/ui/overlay';
 import { MemberSave } from '@/components/members/MemberSave';
 import { useMemberSort } from '@/hooks/members/useMemberSort';
 import { useModal } from '@/hooks/useModal';
@@ -89,29 +91,35 @@ const Actions: React.FC<ActionsProps> = ({
   onOpenEdit,
   onConfirmDelete
 }) => {
+  const menuItems = [
+    {
+      label: 'Generar Diploma',
+      icon: <span className="material-symbols-outlined text-[18px]">workspace_premium</span>,
+      onClick: () => member.id && onGenerateCertificate(member.id),
+    },
+    { label: '', separator: true },
+    {
+      label: 'Editar Miembro',
+      icon: <span className="material-symbols-outlined text-[18px]">edit</span>,
+      onClick: () => onOpenEdit(member),
+    },
+    {
+      label: 'Eliminar Miembro',
+      icon: <span className="material-symbols-outlined text-[18px]">delete</span>,
+      onClick: () => onConfirmDelete(member.id),
+    },
+  ];
+
   return (
-    <div className="flex items-center justify-end gap-1">
-      <button
-        onClick={() => member.id && onGenerateCertificate(member.id)}
-        className="p-2 text-slate-500 hover:text-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors"
-        title="Generar Diploma"
-      >
-        <span className="material-symbols-outlined text-[20px]">workspace_premium</span>
-      </button>
-      <button
-        onClick={() => onOpenEdit(member)}
-        className="p-2 text-slate-500 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/20 rounded-lg transition-colors"
-        title="Editar Miembro"
-      >
-        <span className="material-symbols-outlined text-[20px]">edit</span>
-      </button>
-      <button
-        onClick={() => onConfirmDelete(member.id)}
-        className="p-2 text-slate-500 hover:text-red-600 bg-transparent hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
-        title="Eliminar Miembro"
-      >
-        <span className="material-symbols-outlined text-[20px]">delete</span>
-      </button>
+    <div className="flex items-center justify-end">
+      <Menu
+        trigger={
+          <button className="p-2 text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+            <span className="material-symbols-outlined text-[20px]">more_vert</span>
+          </button>
+        }
+        items={menuItems}
+      />
     </div>
   );
 };
@@ -135,6 +143,8 @@ const Row: React.FC<RowProps> = ({
   onOpenEdit,
   onConfirmDelete
 }) => {
+  const isAnniversary = member.sobrietyDate.startsWith('0000');
+
   return (
     <motion.tr
       layout
@@ -147,9 +157,7 @@ const Row: React.FC<RowProps> = ({
     >
       <Cell>
         <div className="flex items-center gap-3">
-          <div className="size-10 rounded-full bg-primary/10 text-primary flex items-center justify-center text-sm font-bold">
-            {getInitials(member.name)}
-          </div>
+          <Avatar fallback={member.name} size="md" />
           <div>
             <p className="font-medium text-slate-900 dark:text-white">{member.name}</p>
             <p className="text-xs text-slate-500">ID: #{member.id}</p>
@@ -163,9 +171,9 @@ const Row: React.FC<RowProps> = ({
         </div>
       </Cell>
       <Cell>
-        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${member.sobrietyDate.startsWith('0000') ? 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400' : 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300'}`}>
+        <Badge variant={isAnniversary ? 'default' : 'info'}>
           {calculateTime(member.sobrietyDate)}
-        </span>
+        </Badge>
       </Cell>
       <Cell align="right">
         <Actions
@@ -316,7 +324,6 @@ export const MemberList: MemberListComponent = ({
 
   const renderEmptyState = () => (
     <motion.div
-      className="flex justify-center"
       key='members-empty-msg'
       variants={membersListVariants}
       initial='hidden'
@@ -327,9 +334,7 @@ export const MemberList: MemberListComponent = ({
         ease: 'easeOut'
       }}
     >
-      <div className="py-8 text-slate-500 italic">
-        No se encontraron miembros.
-      </div>
+      <EmptyStateNoResults />
     </motion.div>
   );
 
