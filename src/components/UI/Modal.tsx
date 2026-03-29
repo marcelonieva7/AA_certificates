@@ -106,14 +106,29 @@ const ModalRoot: React.FC<{
 
   const v = iconByVariant[variant];
 
+  const handleBackdropClick = () => {
+    if (closeOnBackdrop) {
+      onClose();
+    }
+  };
+
   return (
-    <Dialog.Root open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
+    <Dialog.Root 
+      open={open} 
+      onOpenChange={(isOpen) => {
+        if (!isOpen && closeOnBackdrop) {
+          onClose();
+        }
+      }}
+    >
       <Dialog.Portal>
         <Dialog.Backdrop
+          onClick={handleBackdropClick}
           className={clsx(
             'fixed inset-0 z-50 min-h-dvh bg-black/50 backdrop-blur-sm transition-all duration-200',
             'data-[starting-style]:opacity-0 data-[ending-style]:opacity-0',
-            'supports-[-webkit-touch-callout:none]:absolute'
+            'supports-[-webkit-touch-callout:none]:absolute',
+            !closeOnBackdrop && 'cursor-default'
           )}
         />
         <Dialog.Popup
@@ -175,16 +190,6 @@ const ModalRoot: React.FC<{
                 </button>
               </div>
             </div>
-          )}
-
-          {!closeOnBackdrop && (
-            <Dialog.Close
-              className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-md border-0 bg-transparent text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-              aria-label="Close"
-              onClick={handleCancel}
-            >
-              <span className="material-symbols-outlined text-sm">close</span>
-            </Dialog.Close>
           )}
         </Dialog.Popup>
       </Dialog.Portal>
