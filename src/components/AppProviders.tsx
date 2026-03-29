@@ -1,7 +1,7 @@
 import { MotionConfig } from 'motion/react';
 import { HashRouter } from 'react-router-dom';
 
-import ModalProvider from '@/components/UI/Modal';
+import ModalProvider from '@/components/ui/overlay/Modal';
 import ToastProvider from '@/components/UI/Toast';
 import { DBProvider } from '@/db/DBProvider';
 

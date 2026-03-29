@@ -3,7 +3,7 @@ import { renderHook } from '@testing-library/react'
 import React from 'react'
 import { useModal } from '@/hooks/useModal'
 import { ModalContext } from '@/context/modal-context'
-import type { ModalActions, ModalOptions } from '@/components/UI/Modal'
+import type { ModalActions, ModalOptions } from '@/components/ui/overlay/Modal'
 
 describe('useModal', () => {
   // Create mock modal actions

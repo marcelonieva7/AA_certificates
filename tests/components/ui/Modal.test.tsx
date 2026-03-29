@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '../../utils'
-import { ModalProvider } from '@/components/UI/Modal'
+import { ModalProvider } from '@/components/ui/overlay/Modal'
 import { ModalContext } from '@/context/modal-context'
 import React, { useContext } from 'react'
 

@@ -1,5 +1,5 @@
 import { createContext } from "react";
 
-import type { ModalActions } from "@/components/UI/Modal";
+import type { ModalActions } from "@/components/ui/overlay/Modal";
 
 export const ModalContext = createContext<ModalActions | null>(null);
