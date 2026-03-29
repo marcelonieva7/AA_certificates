@@ -213,29 +213,29 @@ src/
 
 **Branch:** `feat/ui-data-display-layout`
 
-| # | Tarea | Dependencias |
-|---|-------|--------------|
-| 5.1 | Crear `Card` compound | Fase 1 |
-| 5.2 | Crear `Badge` | Fase 1 |
-| 5.3 | Crear `Avatar` | Fase 1 |
-| 5.4 | Crear `Skeleton` | Fase 1 |
-| 5.5 | Crear `Spinner` | Fase 1 |
-| 5.6 | Crear `EmptyState` | Fase 1 |
-| 5.7 | Crear `Progress` | Fase 1 |
-| 5.8 | Crear `Accordion` | Fase 1 |
-| 5.9 | Crear `Tag` | Fase 1 |
-| 5.10 | Crear barrel export data-display | 5.1-5.9 |
-| 5.11 | Crear `Container` | Fase 1 |
-| 5.12 | Crear `Stack` | Fase 1 |
-| 5.13 | Crear `Flex` | Fase 1 |
-| 5.14 | Crear `Grid` | Fase 1 |
-| 5.15 | Crear `Divider` | Fase 1 |
-| 5.16 | Crear barrel export layout | 5.11-5.15 |
-| 5.17 | Migrar Dashboard Stats | 5.1 |
-| 5.18 | Migrar MemberList | 5.2, 5.3 |
-| 5.19 | Migrar Flyers Empty State | 5.6 |
-| **5.20** | **Reemplazar acciones de MemberList con Menu** | **Fase 3 (3.4)** |
-| **5.21** | **Reemplazar `title=""` con Tooltip** | **Fase 3 (3.5)** |
+| # | Tarea | Dependencias | Estado |
+|---|-------|--------------|--------|
+| 5.1 | Crear `Card` compound | Fase 1 | ✅ |
+| 5.2 | Crear `Badge` | Fase 1 | ✅ |
+| 5.3 | Crear `Avatar` | Fase 1 | ✅ |
+| 5.4 | Crear `Skeleton` | Fase 1 | ✅ |
+| 5.5 | Crear `Spinner` | Fase 1 | ✅ |
+| 5.6 | Crear `EmptyState` | Fase 1 | ✅ |
+| 5.7 | Crear `Progress` | Fase 1 | ✅ |
+| 5.8 | Crear `Accordion` | Fase 1 | ✅ |
+| 5.9 | Crear `Tag` | Fase 1 | ✅ |
+| 5.10 | Crear barrel export data-display | 5.1-5.9 | ✅ |
+| 5.11 | Crear `Container` | Fase 1 | ✅ |
+| 5.12 | Crear `Stack` | Fase 1 | ✅ |
+| 5.13 | Crear `Flex` | Fase 1 | ✅ |
+| 5.14 | Crear `Grid` | Fase 1 | ✅ |
+| 5.15 | Crear `Divider` | Fase 1 | ✅ |
+| 5.16 | Crear barrel export layout | 5.11-5.15 | ✅ |
+| 5.17 | Migrar Dashboard Stats | 5.1 | ✅ |
+| 5.18 | Migrar MemberList | 5.2, 5.3 | ✅ |
+| 5.19 | Migrar Flyers Empty State | 5.6 | ✅ |
+| **5.20** | **Reemplazar acciones de MemberList con Menu** | **Fase 3 (3.4)** | ✅ |
+| **5.21** | **Reemplazar `title=""` con Tooltip** | **Fase 3 (3.5)** | ✅ |
 
 ### Fase 6: Preview Canvas + Drawer (10 tareas)
 
@@ -319,7 +319,7 @@ src/
 | **Fase 2** | Form (Input, Select, Checkbox, etc.) + Refactorización | 24 | ✅ |
 | **Fase 3** | Overlay (Modal, Drawer, Popover, Tooltip) + Refactoring | 12 | ✅ |
 | **Fase 4** | Navigation (SegmentedControl, Tabs, Pagination, Breadcrumbs) | 7 | ✅ |
-| **Fase 5** | Data Display + Layout (Card, Badge, Container) + Overlay Usage | 21 | ⏳ |
+| **Fase 5** | Data Display + Layout (Card, Badge, Container) + Overlay Usage | 21 | ✅ |
 | **Fase 6** | PreviewCanvas, ZoomControls + Drawer | 9 | ⏳ |
 | **Fase 7** | Editor de plantillas + ColorPicker | 15 | ⏳ |
 | **Fase 8** | MemberCard, MonthPicker, StatsCard | 10 | ⏳ |
