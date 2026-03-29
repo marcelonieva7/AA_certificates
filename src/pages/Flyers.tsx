@@ -4,6 +4,7 @@ import { jsPDF } from 'jspdf';
 import { motion, AnimatePresence } from "motion/react";
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 
+import { EmptyStateNoData } from '@/components/ui/data-display';
 import Img, { type ImgStatus } from '@/components/UI/Img';
 import { Slide } from '@/components/UI/Slide';
 import { SegmentedControl } from '@/components/ui/navigation';
@@ -483,9 +484,8 @@ const Flyers: React.FC = () => {
                     <div className="space-y-2">
                         <AnimatePresence initial={false} mode='wait'>
                             {anniversaryMembers.length === 0 ? (
-                                <motion.p
+                                <motion.div
                                     key="empty"
-                                    className="text-slate-400 text-sm italic text-center py-4"
                                     variants={monthNameVariants}
                                     custom={monthOffsetDirection}
                                     initial="enter"
@@ -496,8 +496,8 @@ const Flyers: React.FC = () => {
                                         ease: "easeOut",
                                     }}
                                 >
-                                    No hay aniversarios este mes.
-                                </motion.p>
+                                    <EmptyStateNoData description="No hay aniversarios este mes." />
+                                </motion.div>
                             ) : (
                                 <motion.div
                                     key={`list-${monthOffset}`}
