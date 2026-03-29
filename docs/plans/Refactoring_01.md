@@ -188,19 +188,26 @@ src/
 | 3.11 | Integrar ColorPicker en Templates.tsx | Fase 7 | ColorPicker |
 | 3.12 | Implementar Drawer para Preview lateral | Fase 6 | Drawer |
 
-### Fase 4: Navigation (7 tareas)
+### Fase 4: Navigation (7 tareas) ✅ COMPLETADA
 
 **Branch:** `feat/ui-navigation-components`
 
-| # | Tarea | Dependencias |
-|---|-------|--------------|
-| 4.1 | Crear `SegmentedControl` (Base UI) | Fase 1 |
-| 4.2 | Crear `Tabs` (Base UI) | Fase 1 |
-| 4.3 | Crear `Pagination` | Fase 1 (1.8) |
-| 4.4 | Crear `Breadcrumbs` | Fase 1 |
-| 4.5 | Crear barrel export | 4.1-4.4 |
-| 4.6 | Migrar Flyers (mobile tabs) | 4.1 |
-| 4.7 | Migrar Certificates (mobile tabs) | 4.1 |
+| # | Tarea | Dependencias | Estado |
+|---|-------|--------------|--------|
+| 4.1 | Crear `SegmentedControl` (Base UI) | Fase 1 | ✅ |
+| 4.2 | Crear `Tabs` (Base UI) | Fase 1 | ✅ |
+| 4.3 | Crear `Pagination` | Fase 1 (1.8) | ✅ |
+| 4.4 | Crear `Breadcrumbs` | Fase 1 | ✅ |
+| 4.5 | Crear barrel export | 4.1-4.4 | ✅ |
+| 4.6 | Migrar Flyers (mobile tabs) | 4.1 | ✅ |
+| 4.7 | Migrar Certificates (mobile tabs) | 4.1 | ✅ |
+
+> **Fase 4 completada:** 2026-03-29
+> - SegmentedControl implementado como wrapper de Tabs Base UI
+> - Tabs, Pagination, Breadcrumbs creados
+> - Migración de mobile tabs en Flyers y Certificates completada
+> - Verificado con typecheck, lint y agent-browser
+> - Documentación en `docs/plans/phases/Phase_04_Navigation_Components.md`
 
 ### Fase 5: Data Display + Layout + Overlay Usage (21 tareas)
 
@@ -306,23 +313,17 @@ src/
 
 ## Resumen de Tareas
 
-| Fase | Componentes | Tareas |
-|------|-------------|--------|
-| **Fase 1** | Instalación Base UI + Hooks | 9 |
-| **Fase 2** | Form (Input, Select, Checkbox, etc.) + Refactorización | 24 |
-| **Fase 3** | Overlay (Modal, Drawer, Popover, Tooltip) + Refactoring | 12 |
-| **Fase 4** | Navigation (SegmentedControl, Tabs, Pagination) | 7 |
-| **Fase 5** | Data Display + Layout (Card, Badge, Container) + Overlay Usage | 21 |
-| **Fase 6** | PreviewCanvas, ZoomControls + Drawer | 9 |
-| **Fase 7** | Editor de plantillas + ColorPicker | 15 |
-| **Fase 8** | MemberCard, MonthPicker, StatsCard | 10 |
-| **TOTAL** | | **107** |
-| **Fase 4** | Navigation (SegmentedControl, Tabs, Pagination) | 7 |
-| **Fase 5** | Data Display + Layout (Card, Badge, Container) | 19 |
-| **Fase 6** | PreviewCanvas, ZoomControls | 9 |
-| **Fase 7** | Editor de plantillas | 15 |
-| **Fase 8** | MemberCard, MonthPicker, StatsCard | 10 |
-| **TOTAL** | | **99** |
+| Fase | Componentes | Tareas | Estado |
+|------|-------------|--------|--------|
+| **Fase 1** | Instalación Base UI + Hooks | 9 | ✅ |
+| **Fase 2** | Form (Input, Select, Checkbox, etc.) + Refactorización | 24 | ✅ |
+| **Fase 3** | Overlay (Modal, Drawer, Popover, Tooltip) + Refactoring | 12 | ✅ |
+| **Fase 4** | Navigation (SegmentedControl, Tabs, Pagination, Breadcrumbs) | 7 | ✅ |
+| **Fase 5** | Data Display + Layout (Card, Badge, Container) + Overlay Usage | 21 | ⏳ |
+| **Fase 6** | PreviewCanvas, ZoomControls + Drawer | 9 | ⏳ |
+| **Fase 7** | Editor de plantillas + ColorPicker | 15 | ⏳ |
+| **Fase 8** | MemberCard, MonthPicker, StatsCard | 10 | ⏳ |
+| **TOTAL** | | **107** | |
 
 ---
 
@@ -389,4 +390,4 @@ export function Input({ className, variant = 'default', size = 'md', error, ...p
 
 ---
 
-*Documento actualizado: 2026-03-12*
+*Documento actualizado: 2026-03-29*
