@@ -147,14 +147,46 @@ src/
 > - TypeScript errors verificados y resueltos para nuevos componentes
 > - Documentación detallada en `docs/plans/phases/Phase_02_Form_Components.md` y `Phase_02_Refactor_Forms_Alignment.md`
 
-### Fase 3: Overlay Components (8 tareas)
-| 3.2 | Crear `Drawer` | 3.1 |
-| 3.3 | Crear `Popover` | 3.1 |
-| 3.4 | Crear `Menu` | 3.3 |
-| 3.5 | Crear `Tooltip` | 3.1 |
-| 3.6 | Crear `ColorPicker` (Popover + Slider) | 3.3, Fase 2 |
-| 3.7 | Crear barrel export | 3.1-3.6 |
-| 3.8 | Migrar Modal existente | 3.1 |
+### Fase 3: Overlay Components (12 tareas) ✅ COMPLETADA
+
+**Branch:** `feat/ui-overlay-components`
+
+| # | Tarea | Dependencias | Estado |
+|---|-------|--------------|--------|
+| 3.1 | Crear `Modal` con Base UI Dialog | Fase 1 | ✅ |
+| 3.2 | Crear `Drawer` | 3.1 | ✅ |
+| 3.3 | Crear `Popover` | 3.1 | ✅ |
+| 3.4 | Crear `Menu` | 3.3 | ✅ |
+| 3.5 | Crear `Tooltip` | 3.1 | ✅ |
+| 3.6 | Crear `ColorPicker` (Popover + Slider) | 3.3, Fase 2 | ✅ |
+| 3.7 | Crear barrel export | 3.1-3.6 | ✅ |
+| 3.8 | Migrar Modal existente | 3.1 | ✅ |
+
+> **Fase 3 completada:** 2026-03-29
+> - Modal migrado a Base UI Dialog (preserva variantes, tamaños, animaciones)
+> - Drawer, Popover, Menu, Tooltip, ColorPicker creados
+> - Estructura: `src/components/ui/overlay/`
+> - Verificado con lint y browser automation
+
+#### Análisis de Uso de Componentes Overlay
+
+| Componente | Uso Actual | Potencial de Uso en Fases Futuras |
+|------------|-----------|----------------------------------|
+| **Modal** | Settings, Members, Templates, SetUp, MemberList | Ya en uso - migración completada |
+| **Drawer** | Ninguno | Fase 6: Preview lateral en Certificates/Flyers |
+| **Popover** | ColorPicker interno | Fase 7: Menús contextuales en editor |
+| **Menu** | Ninguno | Fase 5: Reemplazar acciones de MemberList (Generar/Editar/Eliminar) |
+| **Tooltip** | Ninguno | Fase 5: Reemplazar todos los `title=""` en botones |
+| **ColorPicker** | Ninguno | Fase 7: Selector de color en Templates.tsx |
+
+#### Tareas de Refactoring Pendientes (Overlay)
+
+| # | Tarea | Fase Donde Aplicar | Componente |
+|---|-------|-------------------|------------|
+| 3.9 | Reemplazar acciones de MemberList con Menu | Fase 5 | Menu |
+| 3.10 | Reemplazar `title=""` con Tooltip | Fase 5 | Tooltip |
+| 3.11 | Integrar ColorPicker en Templates.tsx | Fase 7 | ColorPicker |
+| 3.12 | Implementar Drawer para Preview lateral | Fase 6 | Drawer |
 
 ### Fase 4: Navigation (7 tareas)
 
@@ -170,7 +202,7 @@ src/
 | 4.6 | Migrar Flyers (mobile tabs) | 4.1 |
 | 4.7 | Migrar Certificates (mobile tabs) | 4.1 |
 
-### Fase 5: Data Display + Layout (19 tareas)
+### Fase 5: Data Display + Layout + Overlay Usage (21 tareas)
 
 **Branch:** `feat/ui-data-display-layout`
 
@@ -195,8 +227,10 @@ src/
 | 5.17 | Migrar Dashboard Stats | 5.1 |
 | 5.18 | Migrar MemberList | 5.2, 5.3 |
 | 5.19 | Migrar Flyers Empty State | 5.6 |
+| **5.20** | **Reemplazar acciones de MemberList con Menu** | **Fase 3 (3.4)** |
+| **5.21** | **Reemplazar `title=""` con Tooltip** | **Fase 3 (3.5)** |
 
-### Fase 6: Preview Canvas (9 tareas)
+### Fase 6: Preview Canvas + Drawer (10 tareas)
 
 **Branch:** `feat/preview-canvas-components`
 
@@ -210,9 +244,10 @@ src/
 | 6.6 | Migrar Flyers Preview | 6.1-6.3 |
 | 6.7 | Refactorizar FlyerContent | 6.2 |
 | 6.8 | Refactorizar Certificates renderer | 6.2 |
+| **6.9** | **Implementar Drawer para Preview lateral** | **Fase 3 (3.2)** |
 | 6.9 | Crear barrel export | 6.1-6.4 |
 
-### Fase 7: Editor de Plantillas (15 tareas)
+### Fase 7: Editor de Plantillas + ColorPicker (16 tareas)
 
 **Branch:** `feat/template-editor-components`
 
@@ -233,6 +268,7 @@ src/
 | 7.13 | Migrar Panel de Propiedades | 7.7 |
 | 7.14 | Migrar Canvas Elements | 7.10, 7.11, 7.12 |
 | 7.15 | Limpiar Templates.tsx | 7.5-7.14 |
+| **7.16** | **Integrar ColorPicker en Templates.tsx** | **Fase 3 (3.6)** |
 
 ### Fase 8: Componentes de Dominio (10 tareas)
 
@@ -273,8 +309,14 @@ src/
 | Fase | Componentes | Tareas |
 |------|-------------|--------|
 | **Fase 1** | Instalación Base UI + Hooks | 9 |
-| **Fase 2** | Form (Input, Select, Checkbox, etc.) + Refactorización | 22 |
-| **Fase 3** | Overlay (Modal, Drawer, Popover, Tooltip) | 8 |
+| **Fase 2** | Form (Input, Select, Checkbox, etc.) + Refactorización | 24 |
+| **Fase 3** | Overlay (Modal, Drawer, Popover, Tooltip) + Refactoring | 12 |
+| **Fase 4** | Navigation (SegmentedControl, Tabs, Pagination) | 7 |
+| **Fase 5** | Data Display + Layout (Card, Badge, Container) + Overlay Usage | 21 |
+| **Fase 6** | PreviewCanvas, ZoomControls + Drawer | 9 |
+| **Fase 7** | Editor de plantillas + ColorPicker | 15 |
+| **Fase 8** | MemberCard, MonthPicker, StatsCard | 10 |
+| **TOTAL** | | **107** |
 | **Fase 4** | Navigation (SegmentedControl, Tabs, Pagination) | 7 |
 | **Fase 5** | Data Display + Layout (Card, Badge, Container) | 19 |
 | **Fase 6** | PreviewCanvas, ZoomControls | 9 |
