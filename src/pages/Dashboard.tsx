@@ -2,6 +2,7 @@ import { motion, stagger, type Variants } from 'motion/react';
 import React, { useMemo } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 
+import { Card } from '@/components/ui/data-display';
 import { useMember } from '@/hooks/members/useMembers';
 
 import type { MemberLocationState } from '@/types/members';
@@ -129,22 +130,19 @@ const Dashboard: React.FC = () => {
           className="grid grid-cols-1 md:grid-cols-2 gap-4"
           variants={variants}
         >
-          <div className="bg-surface-light dark:bg-surface-dark rounded-xl p-6 border border-border-light dark:border-border-dark shadow-sm flex flex-col gap-3 group hover:border-primary/50 transition-colors">
-            <div className="flex justify-between items-start">
+          <Card className="group hover:border-primary/50 transition-colors">
+            <div className="flex justify-between items-start mb-3">
               <div className="p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-primary">
                 <span className="material-symbols-outlined">group</span>
               </div>
-              {/* <span className="flex items-center text-xs font-medium text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 dark:text-emerald-400 px-2 py-1 rounded-full">
-                <span className="material-symbols-outlined text-[14px] mr-1">trending_up</span> Activos
-              </span> */}
             </div>
             <div>
               <p className="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">Miembros Totales</p>
               <p className="text-slate-900 dark:text-white text-3xl font-bold tracking-tight">{members.length}</p>
             </div>
-          </div>
-          <div className="bg-surface-light dark:bg-surface-dark rounded-xl p-6 border border-border-light dark:border-border-dark shadow-sm flex flex-col gap-3 group hover:border-primary/50 transition-colors">
-            <div className="flex justify-between items-start">
+          </Card>
+          <Card className="group hover:border-primary/50 transition-colors">
+            <div className="flex justify-between items-start mb-3">
               <div className="p-2 bg-amber-50 dark:bg-amber-900/20 rounded-lg text-amber-600 dark:text-amber-500">
                 <span className="material-symbols-outlined">cake</span>
               </div>
@@ -156,21 +154,7 @@ const Dashboard: React.FC = () => {
               <p className="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">Aniversarios</p>
               <p className="text-slate-900 dark:text-white text-3xl font-bold tracking-tight">{anniversariesThisMonth.length}</p>
             </div>
-          </div>
-          {/* <div className="bg-surface-light dark:bg-surface-dark rounded-xl p-6 border border-border-light dark:border-border-dark shadow-sm flex flex-col gap-3 group hover:border-primary/50 transition-colors">
-            <div className="flex justify-between items-start">
-              <div className="p-2 bg-purple-50 dark:bg-purple-900/20 rounded-lg text-purple-600 dark:text-purple-400">
-                <span className="material-symbols-outlined">print</span>
-              </div>
-              <span className="flex items-center text-xs font-medium text-slate-500 bg-slate-100 dark:bg-slate-800 dark:text-slate-400 px-2 py-1 rounded-full">
-                Histórico
-              </span>
-            </div>
-            <div>
-              <p className="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">Diplomas Generados</p>
-              <p className="text-slate-900 dark:text-white text-3xl font-bold tracking-tight">--</p>
-            </div>
-          </div> */}
+          </Card>
         </motion.div>
 
         {/* Quick Actions */}
