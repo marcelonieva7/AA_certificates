@@ -3,6 +3,7 @@ import React, { useMemo } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 
 import { Card } from '@/components/ui/data-display';
+import { Tooltip } from '@/components/ui/overlay';
 import { useMember } from '@/hooks/members/useMembers';
 
 import type { MemberLocationState } from '@/types/members';
@@ -111,9 +112,11 @@ const Dashboard: React.FC = () => {
               <span className="material-symbols-outlined text-[18px]">calendar_today</span>
               <span className="capitalize">{currentDateStr}</span>
             </button>
-            <button title='Añadir miembro' onClick={handleAddMember} className="flex items-center justify-center size-10 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors shadow-sm shadow-primary/20">
-              <span className="material-symbols-outlined">add</span>
-            </button>
+            <Tooltip content="Añadir miembro">
+              <button onClick={handleAddMember} className="flex items-center justify-center size-10 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors shadow-sm shadow-primary/20">
+                <span className="material-symbols-outlined">add</span>
+              </button>
+            </Tooltip>
           </div>
         </div>
       </motion.div>
