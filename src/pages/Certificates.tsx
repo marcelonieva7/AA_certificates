@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import Img, { type ImgStatus } from '@/components/UI/Img';
+import { SegmentedControl } from '@/components/ui/navigation';
 import { useMember } from '@/hooks/members/useMembers';
 import { useSetting } from '@/hooks/useSettings';
 import { useTemplate } from '@/hooks/useTemplates';
@@ -207,19 +208,17 @@ const Certificates: React.FC = () => {
     return (
         <div className="flex-1 flex flex-col lg:flex-row h-full overflow-hidden">
             {/* Mobile Tabs */}
-            <div className="lg:hidden flex border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-dark shrink-0 z-20">
-                <button
-                    onClick={() => setActiveTab('editor')}
-                    className={`flex-1 py-3 text-sm font-bold border-b-2 transition-colors ${activeTab === 'editor' ? 'border-primary text-primary' : 'border-transparent text-slate-500 dark:text-slate-400'}`}
-                >
-                    Configuración
-                </button>
-                <button
-                    onClick={() => setActiveTab('preview')}
-                    className={`flex-1 py-3 text-sm font-bold border-b-2 transition-colors ${activeTab === 'preview' ? 'border-primary text-primary' : 'border-transparent text-slate-500 dark:text-slate-400'}`}
-                >
-                    Vista Previa
-                </button>
+            <div className="lg:hidden flex px-4 pt-4 pb-2 bg-white dark:bg-surface-dark shrink-0 z-20">
+                <SegmentedControl
+                    options={[
+                        { value: 'editor', label: 'Configuración' },
+                        { value: 'preview', label: 'Vista Previa' },
+                    ]}
+                    value={activeTab}
+                    onValueChange={(value) => setActiveTab(value as 'editor' | 'preview')}
+                    className="w-full"
+                    size="sm"
+                />
             </div>
             {/* Controls */}
             <aside className={`${activeTab === 'editor' ? 'flex' : 'hidden'} lg:flex w-full lg:w-100 flex-col border-r border-gray-200 dark:border-gray-800 bg-surface-light dark:bg-surface-dark overflow-y-auto z-10 h-full`}>
