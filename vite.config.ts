@@ -35,5 +35,8 @@ export default defineConfig({
   server: {
     host: true,
     allowedHosts: true
+  },
+  optimizeDeps: {
+    exclude: ['opensrc']
   }
 })
