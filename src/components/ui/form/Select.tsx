@@ -43,7 +43,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
         )}
       >
         <BaseSelect.Value placeholder={placeholder} />
-        <BaseSelect.Icon className="text-slate-400">
+        <BaseSelect.Icon className="flex items-center text-slate-400">
           <span className="material-symbols-outlined text-[20px]">expand_more</span>
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
