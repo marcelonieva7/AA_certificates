@@ -54,6 +54,13 @@ const Certificates: React.FC = () => {
         return members.find(m => m.id?.toString() === selectedMemberId) ?? null;
     }, [members, selectedMemberId]);
 
+    const computedComboboxValue = useMemo(() => {
+        if (!selectedMemberId) return null;
+        const member = members.find(m => m.id?.toString() === selectedMemberId);
+        if (!member) return selectedComboboxValue;
+        return { value: selectedMemberId, label: member.name };
+    }, [selectedMemberId, members, selectedComboboxValue]);
+
     const selectedTemplate = certTemplates.find(t => t.id?.toString() === selectedTemplateId) ?? certTemplates[0];
     const canvasWidth = selectedTemplate?.width ?? 800;
     const canvasHeight = selectedTemplate?.height ?? 600;
@@ -149,7 +156,7 @@ const Certificates: React.FC = () => {
                             name="member"
                             label="Buscar Miembro"
                             placeholder="Escribe para buscar..."
-                            value={selectedComboboxValue || undefined}
+                            value={computedComboboxValue}
                             onValueChange={handleComboboxChange}
                             filter={(itemValue, query) => {
                                 const lowerQuery = query.toLowerCase();
