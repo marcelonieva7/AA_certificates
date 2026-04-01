@@ -11,7 +11,7 @@ export interface UseZoomPanReturn {
   zoom: number;
   pan: { x: number; y: number };
   isPanning: boolean;
-  setZoom: (zoom: number) => void;
+  setZoom: React.Dispatch<React.SetStateAction<number>>;
   setPan: (pan: { x: number; y: number }) => void;
   zoomIn: () => void;
   zoomOut: () => void;

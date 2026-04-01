@@ -248,18 +248,26 @@ src/
 
 **Branch:** `feat/preview-canvas-components`
 
-| # | Tarea | Dependencias |
-|---|-------|--------------|
-| 6.1 | Crear `ZoomControls` | Fase 1 (1.5) |
-| 6.2 | Crear `TemplateRenderer` | Ninguna |
-| 6.3 | Crear `PreviewCanvas` | 6.1, 6.2, Fase 1 (1.5) |
-| 6.4 | Crear `DownloadPanel` | Ninguna |
-| 6.5 | Migrar Certificates Preview | 6.1-6.3 |
-| 6.6 | Migrar Flyers Preview | 6.1-6.3 |
-| 6.7 | Refactorizar FlyerContent | 6.2 |
-| 6.8 | Refactorizar Certificates renderer | 6.2 |
-| **6.9** | **Implementar Drawer para Preview lateral** | **Fase 3 (3.2)** |
-| 6.9 | Crear barrel export | 6.1-6.4 |
+| # | Tarea | Dependencias | Estado |
+|---|-------|--------------|--------|
+| 6.1 | Crear `ZoomControls` | Fase 1 (1.5) | ✅ |
+| 6.2 | Crear `TemplateRenderer` | Ninguna | ✅ |
+| 6.3 | Crear `PreviewCanvas` | 6.1, 6.2, Fase 1 (1.5) | ✅ |
+| 6.4 | Crear `DownloadPanel` | Ninguna | ✅ |
+| 6.5 | Migrar Certificates Preview | 6.1-6.3 | ✅ |
+| 6.6 | Migrar Flyers Preview | 6.1-6.3 | ✅ |
+| 6.7 | Refactorizar FlyerContent | 6.2 | ✅ |
+| 6.8 | Refactorizar Certificates renderer | 6.2 | ✅ |
+| 6.9 | Vista reorganizada (preview der, controles izq) | Layout existente | ✅ |
+| 6.10 | Crear barrel export | 6.1-6.4 | ✅ |
+
+> **Fase 6 completada:** 2026-04-01
+> - Componentes PreviewCanvas, ZoomControls, TemplateRenderer, DownloadPanel creados en fases anteriores
+> - Certificates.tsx migrado a usar PreviewCanvas + DownloadPanel (~59% reducción de código)
+> - Flyers.tsx migrado a usar PreviewCanvas + DownloadPanel (~32% reducción de código)
+> - DownloadPanel extendido con prop `onDownload` para comportamiento custom
+> - Verificado con typecheck, lint y browser automation
+> - Documentación en `docs/plans/phases/Phase_06_Preview_Canvas.md`
 
 ### Fase 7: Editor de Plantillas + ColorPicker (16 tareas)
 
@@ -327,7 +335,7 @@ src/
 | **Fase 3** | Overlay (Modal, Drawer, Popover, Tooltip) + Refactoring | 12 | ✅ |
 | **Fase 4** | Navigation (SegmentedControl, Tabs, Pagination, Breadcrumbs) | 7 | ✅ |
 | **Fase 5** | Data Display + Layout (Card, Badge, Container) + Overlay Usage | 21 | ✅ |
-| **Fase 6** | PreviewCanvas, ZoomControls + Drawer | 9 | ⏳ |
+| **Fase 6** | PreviewCanvas, ZoomControls + Drawer (reorganización vista) | 10 | ✅ |
 | **Fase 7** | Editor de plantillas + ColorPicker | 15 | ⏳ |
 | **Fase 8** | MemberCard, MonthPicker, StatsCard | 10 | ⏳ |
 | **TOTAL** | | **107** | |

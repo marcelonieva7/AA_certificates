@@ -1,15 +1,12 @@
-import { jsPDF } from 'jspdf';
-import { toPng, toJpeg } from 'html-to-image';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 
-import Img, { type ImgStatus } from '@/components/UI/Img';
 import { SegmentedControl } from '@/components/ui/navigation';
 import { useMember } from '@/hooks/members/useMembers';
 import { useSetting } from '@/hooks/useSettings';
 import { useTemplate } from '@/hooks/useTemplates';
-import { useToast } from '@/hooks/useToast';
 import { Combobox, type ComboboxOption } from '@/components/ui/form';
+import { PreviewCanvas, DownloadPanel } from '@/components/features/preview';
 
 import type { Member } from '@/types';
 
@@ -18,68 +15,49 @@ const Certificates: React.FC = () => {
     const { members } = useMember()
     const { templates: certTemplates } = useTemplate({ type: 'certificate' })
     const [groupName] = useSetting('groupName')
-    const [currentMember, setCurrentMember] = useState<Member | null>(null);
-    const [selectedComboboxValue, setSelectedComboboxValue] = useState<ComboboxOption | null>(null);
-    const [imgStatus, setImgStatus] = useState<ImgStatus>("loading");
-    const [selectedTemplateId, setSelectedTemplateId] = useState<string>('');
-    const [years, setYears] = useState(1);
-    const [hasYear, setHasYear] = useState(true);
-    const [emissionDate, setEmissionDate] = useState(new Date().toISOString().split('T')[0]);
-    const toast = useToast()
-
-    const isLoaded = imgStatus == 'loaded'
-
-    // UI State for Mobile/Tablet
-    const [activeTab, setActiveTab] = useState<'editor' | 'preview'>('editor');
-
-    // Pan & Zoom State
-    const [zoom, setZoom] = useState(1);
-    const [pan, setPan] = useState({ x: 0, y: 0 });
-    const [isPanning, setIsPanning] = useState(false);
-    const dragStart = useRef({ x: 0, y: 0 });
-    const previewContainerRef = useRef<HTMLDivElement>(null);
-
-    // Download State
-    const printRef = useRef<HTMLDivElement>(null);
-    const [downloadFormat, setDownloadFormat] = useState<'png' | 'jpg' | 'pdf'>('png');
-    const [isDownloading, setIsDownloading] = useState(false);
-
-    // Helper to get current template dimensions
-    const selectedTemplate = certTemplates.find(t => t.id?.toString() === selectedTemplateId);
-    const canvasWidth = selectedTemplate?.width || 800;
-    const canvasHeight = selectedTemplate?.height || 600;
-
-    useEffect(() => {
+    const [selectedMemberId, setSelectedMemberId] = useState<string>(() => {
+        if (location.state && location.state.selectedMemberId) {
+            return location.state.selectedMemberId.toString();
+        }
+        return '';
+    });
+    const [selectedComboboxValue, setSelectedComboboxValue] = useState<ComboboxOption | null>(() => {
         if (location.state && location.state.selectedMemberId) {
             const memberIdStr = location.state.selectedMemberId.toString();
             const foundMember = members.find(mem => mem.id?.toString() === memberIdStr);
             if (foundMember) {
-                setCurrentMember(foundMember);
-                setSelectedComboboxValue({
-                    value: memberIdStr,
-                    label: foundMember.name,
-                });
-                updateMemberSelection(foundMember);
+                return { value: memberIdStr, label: foundMember.name };
             }
         }
-    }, [location, members])
-
-    useEffect(() => {
+        return null;
+    });
+    const [imgStatus, setImgStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
+    const [selectedTemplateId, setSelectedTemplateId] = useState<string>(() => {
         if (certTemplates.length > 0) {
-            setSelectedTemplateId(certTemplates[0].id?.toString() || '');
+            return certTemplates[0].id?.toString() || '';
         }
-    }, [certTemplates]);
+        return '';
+    });
+    const [years, setYears] = useState(1);
+    const [hasYear, setHasYear] = useState(true);
+    const [emissionDate, setEmissionDate] = useState(new Date().toISOString().split('T')[0]);
 
-    // Auto-Fit Effect
-    useEffect(() => {
-        if (selectedTemplate && previewContainerRef.current) {
-            fitToScreen();
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [selectedTemplate, activeTab]);
+    const isLoaded = imgStatus === 'loaded'
 
-    const updateMemberSelection = (member: Member) => {
-        setCurrentMember(member);
+    const [activeTab, setActiveTab] = useState<'editor' | 'preview'>('editor');
+
+    const printRef = useRef<HTMLDivElement | null>(null);
+
+    const currentMember = useMemo(() => {
+        return members.find(m => m.id?.toString() === selectedMemberId) ?? null;
+    }, [members, selectedMemberId]);
+
+    const selectedTemplate = certTemplates.find(t => t.id?.toString() === selectedTemplateId);
+    const canvasWidth = selectedTemplate?.width ?? 800;
+    const canvasHeight = selectedTemplate?.height ?? 600;
+
+    const handleMemberChange = (member: Member) => {
+        setSelectedMemberId(member.id?.toString() || '');
         setSelectedComboboxValue({
             value: member.id?.toString() || '',
             label: member.name,
@@ -98,104 +76,20 @@ const Certificates: React.FC = () => {
         }
     };
 
-    // --- Pan & Zoom Logic ---
-
-    const fitToScreen = () => {
-        if (!previewContainerRef.current) return;
-        const container = previewContainerRef.current;
-        const padding = 40;
-        const availW = container.clientWidth - padding;
-        const availH = container.clientHeight - padding;
-
-        const scaleX = availW / canvasWidth;
-        const scaleY = availH / canvasHeight;
-
-        const fitScale = Math.min(scaleX, scaleY, 1); // Never auto-zoom larger than 100% initially
-        setZoom(fitScale);
-        setPan({ x: 0, y: 0 });
-    };
-
-    const handleMouseDown = (e: React.MouseEvent) => {
-        setIsPanning(true);
-        dragStart.current = { x: e.clientX - pan.x, y: e.clientY - pan.y };
-    };
-
-    const handleMouseMove = (e: React.MouseEvent) => {
-        if (!isPanning) return;
-        setPan({
-            x: e.clientX - dragStart.current.x,
-            y: e.clientY - dragStart.current.y
-        });
-    };
-
-    const handleMouseUp = () => {
-        setIsPanning(false);
-    };
-
-    const handleWheel = (e: React.WheelEvent) => {
-        // Optional: Enable wheel zooming if desired, currently sticking to buttons for simplicity on mobile
-        // but adding standard ctrl+wheel behavior logic:
-        if (e.ctrlKey) {
-            e.preventDefault();
-            const delta = -e.deltaY * 0.001;
-            setZoom(z => Math.max(0.1, Math.min(3, z + delta)));
-        }
-    };
-
-    const zoomIn = () => setZoom(z => Math.min(3, z + 0.1));
-    const zoomOut = () => setZoom(z => Math.max(0.1, z - 0.1));
-
-    // --- Download Logic ---
-
-    const handleDownload = async () => {
-        if (!printRef.current || !currentMember || !selectedTemplate) return;
-
-        setIsDownloading(true);
-
-        const container = document.createElement('div');
-        try {
-            const clone = printRef.current.cloneNode(true) as HTMLElement;
-            container.style.position = 'fixed';
-            container.style.top = '-50000px';
-            container.style.left = '-50000px';
-            container.appendChild(clone);
-            document.body.appendChild(container);
-
-            const imageOptions = { canvasWidth: canvasWidth, canvasHeight: canvasHeight }
-            const fileName = `Diploma_${currentMember.name.replace(/\s+/g, '_')}`;
-
-            if (downloadFormat === 'pdf') {
-                const pngUrl = await toPng(clone, imageOptions);
-                const pdf = new jsPDF({
-                    orientation: canvasWidth > canvasHeight ? 'l' : 'p',
-                    unit: 'px',
-                    format: [canvasWidth, canvasHeight]
-                });
-                pdf.addImage(pngUrl, 'PNG', 0, 0, canvasWidth, canvasHeight);
-                pdf.save(`${fileName}.pdf`);
-            } else {
-                const urlPromise = downloadFormat === 'png' ? toPng(clone, imageOptions) : toJpeg(clone, imageOptions);
-                const link = document.createElement('a');
-                link.download = `${fileName}.${downloadFormat}`;
-                link.href = await urlPromise
-                link.click();
+    const handleComboboxChange = (newValue: ComboboxOption | null) => {
+        if (newValue) {
+            const member = members.find(m => m.id?.toString() === newValue.value);
+            if (member) {
+                handleMemberChange(member);
             }
-
-        } catch (error) {
-            console.error('Download failed', error);
-            toast.error('Hubo un error al generar la descarga.');
-        } finally {
-            requestAnimationFrame(() => {
-                document.body.removeChild(container);
-
-            })
-            setIsDownloading(false);
+        } else {
+            setSelectedMemberId('');
+            setSelectedComboboxValue(null);
         }
     };
 
     const handleTemplateChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         setSelectedTemplateId(e.target.value)
-        /* setIsLoadingImg(true) */
     }
 
     const memberName = currentMember ? currentMember.name : "Nombre Miembro";
@@ -203,7 +97,15 @@ const Certificates: React.FC = () => {
     const memberOptions: ComboboxOption[] = members.map((m) => ({
         value: `${m.id}`,
         label: m.name,
-    }));    
+    }));
+
+    const certificateData = {
+        memberName,
+        emissionDate,
+        years,
+        hasYear,
+        groupName: groupName ?? undefined,
+    };
 
     return (
         <div className="flex-1 flex flex-col lg:flex-row h-full overflow-hidden">
@@ -220,7 +122,8 @@ const Certificates: React.FC = () => {
                     size="sm"
                 />
             </div>
-            {/* Controls */}
+
+            {/* Controls Sidebar */}
             <aside className={`${activeTab === 'editor' ? 'flex' : 'hidden'} lg:flex w-full lg:w-100 flex-col border-r border-gray-200 dark:border-gray-800 bg-surface-light dark:bg-surface-dark overflow-y-auto z-10 h-full`}>
                 <div className="p-6 md:p-8 flex flex-col gap-6">
                     <div className="flex flex-col gap-2">
@@ -234,23 +137,13 @@ const Certificates: React.FC = () => {
                     <hr className="border-gray-100 dark:border-gray-700" />
 
                     <div className="flex flex-col gap-4">
-                    <Combobox
+                        <Combobox
                             options={memberOptions}
                             name="member"
                             label="Buscar Miembro"
                             placeholder="Escribe para buscar..."
                             value={selectedComboboxValue || undefined}
-                            onValueChange={(newValue) => {
-                                if (newValue) {
-                                    const member = members.find(m => m.id?.toString() === newValue.value);
-                                    if (member) {
-                                        updateMemberSelection(member);
-                                    }
-                                } else {
-                                    setCurrentMember(null);
-                                    setSelectedComboboxValue(null);
-                                }
-                            }}
+                            onValueChange={handleComboboxChange}
                             filter={(itemValue, query) => {
                                 const lowerQuery = query.toLowerCase();
                                 return itemValue.label.toLowerCase().includes(lowerQuery) ||
@@ -258,7 +151,7 @@ const Certificates: React.FC = () => {
                             }}
                             autoHighlight
                         />
-<label className="flex flex-col gap-1.5">
+                        <label className="flex flex-col gap-1.5">
                             <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Plantilla</span>
                             <select onChange={handleTemplateChange} value={selectedTemplateId} className="w-full rounded-lg border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 py-3 px-3 text-sm focus:border-primary focus:ring-primary">
                                 {certTemplates.map(t => (
@@ -293,139 +186,33 @@ const Certificates: React.FC = () => {
                     </div>
 
                     <div className="mt-auto pt-4 flex flex-col gap-3">
-                        <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800">
-                            <label className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2 block">Descargar Como</label>
-                            <div className="flex gap-2 mb-3">
-                                <button
-                                    onClick={() => setDownloadFormat('png')}
-                                    className={`flex-1 py-1.5 text-xs font-bold rounded-md border ${downloadFormat === 'png' ? 'bg-primary text-white border-primary' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}`}
-                                    disabled={isDownloading}
-                                >PNG</button>
-                                <button
-                                    onClick={() => setDownloadFormat('jpg')}
-                                    className={`flex-1 py-1.5 text-xs font-bold rounded-md border ${downloadFormat === 'jpg' ? 'bg-primary text-white border-primary' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}`}
-                                    disabled={isDownloading}
-                                >JPG</button>
-                                <button
-                                    onClick={() => setDownloadFormat('pdf')}
-                                    className={`flex-1 py-1.5 text-xs font-bold rounded-md border ${downloadFormat === 'pdf' ? 'bg-primary text-white border-primary' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}`}
-                                    disabled={isDownloading}
-                                >PDF</button>
-                            </div>
-                            <button
-                                onClick={handleDownload}
-                                disabled={isDownloading || !selectedTemplate || !isLoaded || !currentMember}
-                                className="flex items-center justify-center gap-2 w-full bg-primary hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3 px-6 rounded-lg transition-all shadow-md"
-                            >
-                                {isDownloading ? (
-                                    <span className="material-symbols-outlined animate-spin text-xl">progress_activity</span>
-                                ) : (
-                                    <span className="material-symbols-outlined text-xl">download</span>
-                                )}
-                                {isDownloading ? 'Generando...' : 'Descargar'}
-                            </button>
-                        </div>
+                        <DownloadPanel
+                            printRef={printRef}
+                            canvasWidth={canvasWidth}
+                            canvasHeight={canvasHeight}
+                            fileName={currentMember ? `Diploma_${currentMember.name.replace(/\s+/g, '_')}` : 'Diploma'}
+                            disabled={!selectedTemplate || !isLoaded || !currentMember}
+                        />
                     </div>
                 </div>
             </aside>
 
             {/* Preview Area */}
-            <main
-                ref={previewContainerRef}
-                className={`${activeTab === 'preview' ? 'flex' : 'hidden'} lg:flex flex-1 bg-gray-100 dark:bg-[#0f151c] relative items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing canvas-grid`}
-                onMouseDown={handleMouseDown}
-                onMouseMove={handleMouseMove}
-                onMouseUp={handleMouseUp}
-                onMouseLeave={handleMouseUp}
-                onWheel={handleWheel}
-            >
+            <main className={`${activeTab === 'preview' ? 'flex' : 'hidden'} lg:flex flex-1`}>
                 {selectedTemplate ? (
-                    <>
-                        <div
-                            style={{
-                                transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
-                                transition: isPanning ? 'none' : 'transform 0.1s ease-out',
-                                transformOrigin: 'center',
-                                willChange: 'transform'
-                            }}
-                        >
-                            <div
-                                ref={printRef}
-                                className={`relative bg-white text-black shadow-2xl overflow-hidden shrink-0 transition-colors}`}
-                                style={{ width: `${canvasWidth}px`, height: `${canvasHeight}px` }}
-                            >
-                                <Img
-                                    src={selectedTemplate.backgroundUrl}
-                                    alt="Background"
-                                    imgClassName="object-cover"
-                                    aspectRatio={selectedTemplate && String((selectedTemplate.width ?? 1) / (selectedTemplate.height ?? 1))}
-                                    statusP={imgStatus}
-                                    onStatusChange={(s) => { setImgStatus(s) }}
-                                />
-
-                                {imgStatus === 'loaded' && selectedTemplate.elements.map(el => {
-                                    let content = (el.content ?? el.label).toUpperCase();
-                                    if (el.key === 'memberName') {
-                                        content = (el.content)?.replace(/{nombre}/i, memberName).toUpperCase() ?? ''
-                                    };
-                                    if (el.key === 'date') {
-                                        const [y, m, d] = emissionDate.split('-');
-                                        content = (el.content)?.replace('{00/00/0000}', `${d}/${m}/${y}`).toUpperCase() ?? ``
-                                    }
-                                    if (el.key === 'yearsText') {
-                                        const timeUnit = years === 1 ? 'año' : 'años'
-                                        content = (hasYear ?
-                                            (el.content ?? '').replace(/años/i, timeUnit).replace('{00}', `${years}`)
-                                            :
-                                            (el.altContent ?? '')
-                                        ).toUpperCase();
-                                    }
-                                    if (el.key === 'groupName') content = groupName?.toUpperCase() ?? "";
-
-                                    return (
-                                        <div
-                                            key={el.id}
-                                            className="absolute"
-                                            style={{
-                                                top: `${el.y}px`,
-                                                left: `${el.x}px`,
-                                                transform: `translate(-50%, -50%) rotate(${el.rotation || 0}deg)`,
-                                                width: el.width ? `${el.width}px` : 'auto',
-                                                height: el.height ? `${el.height}px` : 'auto',
-                                                fontSize: `${el.fontSize}px`,
-                                                color: el.color,
-                                                textAlign: el.align,
-                                                fontWeight: el.fontWeight,
-                                                fontFamily: el.fontFamily || "'Inter', sans-serif",
-                                                whiteSpace: 'pre-wrap',
-                                                wordBreak: 'break-word',
-                                                overflow: 'hidden'
-                                            }}
-                                        >
-                                            {content}
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-
-                        {/* Floating Toolbar */}
-                        <div className="absolute bottom-6 right-6 flex items-center gap-1.5 bg-white dark:bg-slate-800 p-1.5 rounded-full shadow-xl border border-slate-200 dark:border-slate-700 z-50">
-                            <button onClick={zoomOut} className="size-8 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
-                                <span className="material-symbols-outlined text-[18px]">remove</span>
-                            </button>
-                            <span className="text-xs font-bold w-10 text-center text-slate-700 dark:text-slate-300 select-none">{Math.round(zoom * 100)}%</span>
-                            <button onClick={zoomIn} className="size-8 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
-                                <span className="material-symbols-outlined text-[18px]">add</span>
-                            </button>
-                            <div className="w-px h-4 bg-slate-300 dark:bg-slate-600 mx-1"></div>
-                            <button onClick={fitToScreen} className="size-8 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" title="Ajustar a Pantalla">
-                                <span className="material-symbols-outlined text-[18px]">center_focus_strong</span>
-                            </button>
-                        </div>
-                    </>
+                    <PreviewCanvas
+                        template={selectedTemplate}
+                        type="certificate"
+                        certificateData={certificateData}
+                        imgStatus={imgStatus}
+                        onImgStatusChange={setImgStatus}
+                        innerRef={printRef}
+                        showZoomControls
+                    />
                 ) : (
-                    <div className="text-slate-500">Cargando plantillas...</div>
+                    <div className="flex-1 flex items-center justify-center text-slate-500">
+                        Cargando plantillas...
+                    </div>
                 )}
             </main>
         </div>
