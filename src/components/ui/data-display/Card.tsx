@@ -4,10 +4,11 @@ import { cn } from '@/lib/utils';
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: 'default' | 'bordered' | 'elevated';
   padding?: 'none' | 'sm' | 'md' | 'lg';
+  interactive?: boolean;
 }
 
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, variant = 'default', padding = 'md', children, ...props }, ref) => {
+  ({ className, variant = 'default', padding = 'md', interactive = false, children, ...props }, ref) => {
     const variantClasses = {
       default: 'bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark',
       bordered: 'bg-transparent border border-border-light dark:border-border-dark',
@@ -28,6 +29,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
           'rounded-xl',
           variantClasses[variant],
           paddingClasses[padding],
+          interactive && 'cursor-pointer hover:border-primary/50 hover:shadow-md transition-all',
           className
         )}
         {...props}
@@ -163,5 +165,7 @@ type CardComponent = typeof Card & {
 (Card as CardComponent).Content = CardContent;
 (Card as CardComponent).Footer = CardFooter;
 
-export { Card, type CardProps };
+const CardCompound = Card as CardComponent;
+
+export { CardCompound as Card, type CardProps };
 export type { CardHeaderProps, CardTitleProps, CardDescriptionProps, CardContentProps, CardFooterProps };

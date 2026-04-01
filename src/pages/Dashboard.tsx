@@ -133,30 +133,34 @@ const Dashboard: React.FC = () => {
           className="grid grid-cols-1 md:grid-cols-2 gap-4"
           variants={variants}
         >
-          <Card className="group hover:border-primary/50 transition-colors">
-            <div className="flex justify-between items-start mb-3">
-              <div className="p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-primary">
-                <span className="material-symbols-outlined">group</span>
+          <Card>
+            <Card.Header>
+              <div className="flex justify-between items-start">
+                <div className="p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-primary">
+                  <span className="material-symbols-outlined">group</span>
+                </div>
               </div>
-            </div>
-            <div>
+            </Card.Header>
+            <Card.Content>
               <p className="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">Miembros Totales</p>
               <p className="text-slate-900 dark:text-white text-3xl font-bold tracking-tight">{members.length}</p>
-            </div>
+            </Card.Content>
           </Card>
-          <Card className="group hover:border-primary/50 transition-colors">
-            <div className="flex justify-between items-start mb-3">
-              <div className="p-2 bg-amber-50 dark:bg-amber-900/20 rounded-lg text-amber-600 dark:text-amber-500">
-                <span className="material-symbols-outlined">cake</span>
+          <Card>
+            <Card.Header>
+              <div className="flex justify-between items-start">
+                <div className="p-2 bg-amber-50 dark:bg-amber-900/20 rounded-lg text-amber-600 dark:text-amber-500">
+                  <span className="material-symbols-outlined">cake</span>
+                </div>
+                <span className="flex items-center text-xs font-medium text-amber-600 bg-amber-50 dark:bg-amber-900/20 dark:text-amber-400 px-2 py-1 rounded-full">
+                  Este Mes
+                </span>
               </div>
-              <span className="flex items-center text-xs font-medium text-amber-600 bg-amber-50 dark:bg-amber-900/20 dark:text-amber-400 px-2 py-1 rounded-full">
-                Este Mes
-              </span>
-            </div>
-            <div>
+            </Card.Header>
+            <Card.Content>
               <p className="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">Aniversarios</p>
               <p className="text-slate-900 dark:text-white text-3xl font-bold tracking-tight">{anniversariesThisMonth.length}</p>
-            </div>
+            </Card.Content>
           </Card>
         </motion.div>
 
