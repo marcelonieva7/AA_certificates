@@ -237,6 +237,13 @@ src/
 | **5.20** | **Reemplazar acciones de MemberList con Menu** | **Fase 3 (3.4)** | ✅ |
 | **5.21** | **Reemplazar `title=""` con Tooltip** | **Fase 3 (3.5)** | ✅ |
 
+> **Fase 5 completada:** 2026-03-29
+> - Card, Badge, Avatar, Skeleton, Spinner, EmptyState, Progress, Accordion, Tag creados
+> - Container, Stack, Flex, Grid, Divider creados
+> - Migraciones: Dashboard Stats, MemberList, Flyers Empty State completadas
+> - Menu integrado en MemberList para acciones
+> - TooltipProvider agregado a AppProviders
+
 ### Fase 6: Preview Canvas + Drawer (10 tareas)
 
 **Branch:** `feat/preview-canvas-components`
