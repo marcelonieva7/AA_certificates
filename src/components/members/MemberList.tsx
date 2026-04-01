@@ -114,9 +114,9 @@ const Actions: React.FC<ActionsProps> = ({
     <div className="flex items-center justify-end">
       <Menu
         trigger={
-          <button className="p-2 text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+          <div className="p-2 text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
             <span className="material-symbols-outlined text-[20px]">more_vert</span>
-          </button>
+</div>
         }
         items={menuItems}
       />

@@ -67,7 +67,7 @@ const Dashboard: React.FC = () => {
     return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
   };
 
-  const handleAddMember: React.MouseEventHandler<HTMLButtonElement> = () => {
+  const handleAddMember: React.MouseEventHandler<HTMLDivElement> = () => {
     const state: MemberLocationState = {
       addMember: true
     }
@@ -113,9 +113,9 @@ const Dashboard: React.FC = () => {
               <span className="capitalize">{currentDateStr}</span>
             </button>
             <Tooltip content="Añadir miembro">
-              <button onClick={handleAddMember} className="flex items-center justify-center size-10 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors shadow-sm shadow-primary/20">
+              <div onClick={handleAddMember} className="flex items-center justify-center size-10 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors shadow-sm shadow-primary/20">
                 <span className="material-symbols-outlined">add</span>
-              </button>
+              </div>
             </Tooltip>
           </div>
         </div>
