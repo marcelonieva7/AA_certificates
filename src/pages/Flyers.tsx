@@ -10,7 +10,7 @@ import { useMember } from '@/hooks/members/useMembers';
 import { useSetting } from '@/hooks/useSettings';
 import { useTemplate } from '@/hooks/useTemplates';
 import { useToast } from '@/hooks/useToast';
-import { formatDisplayDate } from '@/utils';
+import { formatShortDate } from '@/utils';
 import { TemplateRenderer, PreviewCanvas, DownloadPanel } from '@/components/features/preview';
 
 const Flyers: React.FC = () => {
@@ -39,6 +39,14 @@ const Flyers: React.FC = () => {
     const [activeTab, setActiveTab] = useState<'editor' | 'preview'>('editor');
 
     const printRef = useRef<HTMLDivElement | null>(null);
+    const hiddenPrintContainerRef = useRef<HTMLDivElement | null>(null);
+
+    const [shouldAutoFit, setShouldAutoFit] = useState(() => {
+        if (typeof window !== 'undefined') {
+            return window.innerWidth >= 1024;
+        }
+        return false;
+    });
 
     const selectedTemplate = flyerTemplates.find(t => t.id?.toString() === selectedTemplateId);
     const canvasWidth = selectedTemplate?.width ?? 500;
@@ -173,16 +181,14 @@ const Flyers: React.FC = () => {
     };
 
     const handleDownload = async () => {
-        if (!selectedTemplate) return;
+        if (!selectedTemplate || !hiddenPrintContainerRef.current) return;
 
         const fileNameBase = `Volante_${monthName}_${targetYear}`;
 
         if (pages.length === 1) {
-            if (!printRef.current) return;
-
             const container = document.createElement('div');
             try {
-                const clone = printRef.current.cloneNode(true) as HTMLElement;
+                const clone = hiddenPrintContainerRef.current.cloneNode(true) as HTMLElement;
                 container.style.position = 'fixed';
                 container.style.top = '-50000px';
                 container.style.left = '-50000px';
@@ -236,6 +242,7 @@ const Flyers: React.FC = () => {
             {/* Hidden container for multi-page download */}
             {selectedTemplate && (
                 <div
+                    ref={hiddenPrintContainerRef}
                     style={{ position: 'fixed', top: '-10000px', left: '-10000px', opacity: 0, pointerEvents: 'none', zIndex: -1 }}
                 >
                     {pages.map((pageMembers, index) => (
@@ -269,7 +276,12 @@ const Flyers: React.FC = () => {
                         { value: 'preview', label: 'Vista Previa' },
                     ]}
                     value={activeTab}
-                    onValueChange={(value) => setActiveTab(value as 'editor' | 'preview')}
+                    onValueChange={(value) => {
+                        setActiveTab(value as 'editor' | 'preview');
+                        if (value === 'preview') {
+                            setShouldAutoFit(true);
+                        }
+                    }}
                     className="w-full"
                     size="sm"
                 />
@@ -393,7 +405,7 @@ const Flyers: React.FC = () => {
                                                 >
                                                     <div className={isExcluded ? 'opacity-50' : ''}>
                                                         <p className="font-bold text-slate-800 dark:text-slate-200 text-sm">{m.name}</p>
-                                                        <p className="text-xs text-slate-500">{formatDisplayDate(m.sobrietyDate)}</p>
+                                                        <p className="text-xs text-slate-500">{formatShortDate(m.sobrietyDate)}</p>
                                                     </div>
                                                     <div className="flex items-center gap-2">
                                                         <span className={`text-xs font-bold px-2 py-1 rounded ${isExcluded ? 'bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-400' : 'bg-primary/10 text-primary'}`}>
@@ -423,7 +435,7 @@ const Flyers: React.FC = () => {
                         canvasWidth={canvasWidth}
                         canvasHeight={canvasHeight}
                         fileName={`Volante_${monthName}_${targetYear}`}
-                        disabled={!selectedTemplate || !isImgLoaded}
+                        disabled={!selectedTemplate || !isImgLoaded || visibleMembers.length === 0}
                         onDownload={handleDownload}
                     />
                 </div>
@@ -442,6 +454,7 @@ const Flyers: React.FC = () => {
                         imgStatus={imgStatus}
                         onImgStatusChange={setImgStatus}
                         showZoomControls
+                        autoFitOnMount={shouldAutoFit}
                     />
                 ) : (
                     <div className="flex-1 flex items-center justify-center text-slate-500">

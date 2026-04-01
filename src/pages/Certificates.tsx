@@ -32,12 +32,7 @@ const Certificates: React.FC = () => {
         return null;
     });
     const [imgStatus, setImgStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
-    const [selectedTemplateId, setSelectedTemplateId] = useState<string>(() => {
-        if (certTemplates.length > 0) {
-            return certTemplates[0].id?.toString() || '';
-        }
-        return '';
-    });
+    const [selectedTemplateId, setSelectedTemplateId] = useState<string>('');
     const [years, setYears] = useState(1);
     const [hasYear, setHasYear] = useState(true);
     const [emissionDate, setEmissionDate] = useState(new Date().toISOString().split('T')[0]);
@@ -48,11 +43,18 @@ const Certificates: React.FC = () => {
 
     const printRef = useRef<HTMLDivElement | null>(null);
 
+    const [shouldAutoFit, setShouldAutoFit] = useState(() => {
+        if (typeof window !== 'undefined') {
+            return window.innerWidth >= 1024;
+        }
+        return false;
+    });
+
     const currentMember = useMemo(() => {
         return members.find(m => m.id?.toString() === selectedMemberId) ?? null;
     }, [members, selectedMemberId]);
 
-    const selectedTemplate = certTemplates.find(t => t.id?.toString() === selectedTemplateId);
+    const selectedTemplate = certTemplates.find(t => t.id?.toString() === selectedTemplateId) ?? certTemplates[0];
     const canvasWidth = selectedTemplate?.width ?? 800;
     const canvasHeight = selectedTemplate?.height ?? 600;
 
@@ -117,7 +119,12 @@ const Certificates: React.FC = () => {
                         { value: 'preview', label: 'Vista Previa' },
                     ]}
                     value={activeTab}
-                    onValueChange={(value) => setActiveTab(value as 'editor' | 'preview')}
+                    onValueChange={(value) => {
+                        setActiveTab(value as 'editor' | 'preview');
+                        if (value === 'preview') {
+                            setShouldAutoFit(true);
+                        }
+                    }}
                     className="w-full"
                     size="sm"
                 />
@@ -208,6 +215,7 @@ const Certificates: React.FC = () => {
                         onImgStatusChange={setImgStatus}
                         innerRef={printRef}
                         showZoomControls
+                        autoFitOnMount={shouldAutoFit}
                     />
                 ) : (
                     <div className="flex-1 flex items-center justify-center text-slate-500">

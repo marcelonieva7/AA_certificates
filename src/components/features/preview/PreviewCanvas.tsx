@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useRef, memo } from 'react';
+import React, { useCallback, useRef, useEffect, memo } from 'react';
 
 import { useZoomPan, useCanvasFit } from '@/hooks/ui';
 import type { Template } from '@/types';
@@ -34,6 +34,7 @@ interface PreviewCanvasProps {
   className?: string;
   innerRef?: React.RefObject<HTMLDivElement | null>;
   showZoomControls?: boolean;
+  autoFitOnMount?: boolean;
 }
 
 export const PreviewCanvas: React.FC<PreviewCanvasProps> = memo(function PreviewCanvas({
@@ -46,6 +47,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = memo(function Preview
   className,
   innerRef,
   showZoomControls = true,
+  autoFitOnMount = false,
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasWidth = template.width ?? 500;
@@ -55,7 +57,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = memo(function Preview
     canvasWidth,
     canvasHeight,
     padding: 40,
-    autoFit: false,
+    autoFit: autoFitOnMount,
   });
 
   const {
@@ -69,7 +71,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = memo(function Preview
     handleMouseMove,
     handleMouseUp,
   } = useZoomPan({
-    initialZoom: fitScale,
+    initialZoom: 1,
     minZoom: 0.1,
     maxZoom: 3,
     zoomStep: 0.1,
@@ -83,6 +85,26 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = memo(function Preview
     fitToScreen();
     setZoom(fitScale);
   }, [fitToScreen, setZoom, fitScale]);
+
+  useEffect(() => {
+    if (autoFitOnMount && containerRef.current) {
+      const calculateFit = () => {
+        const container = containerRef.current;
+        if (!container) return;
+        const padding = 40;
+        const availW = container.clientWidth - padding;
+        const availH = container.clientHeight - padding;
+        const scaleX = availW / canvasWidth;
+        const scaleY = availH / canvasHeight;
+        const newZoom = Math.min(scaleX, scaleY, 1);
+        setZoom(newZoom);
+      };
+      
+      requestAnimationFrame(() => {
+        setTimeout(calculateFit, 100);
+      });
+    }
+  }, [autoFitOnMount, canvasWidth, canvasHeight, setZoom]);
 
   const handleWheel = useCallback((e: React.WheelEvent) => {
     if (e.ctrlKey) {

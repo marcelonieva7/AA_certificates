@@ -5,6 +5,7 @@ import React, { memo, useMemo } from 'react';
 import Img, { type ImgStatus } from '@/components/UI/Img';
 import type { Template, TemplateElement } from '@/types';
 import { cn } from '@/lib/utils';
+import { formatShortDate } from '@/utils';
 
 interface CertificateData {
   memberName?: string;
@@ -75,25 +76,16 @@ const FlyerListContent: React.FC<{
   members?: Array<{ id: number | string; name: string; sobrietyDate: string }>;
 }> = ({ element, members }) => (
   <ul className="w-full">
-    {members?.map((m) => {
-      const date = new Date(m.sobrietyDate.replace('-', '/'));
-      let dateStr = '';
-      if (m.sobrietyDate.split('-')[0] !== '0000') {
-        dateStr = date.toLocaleDateString();
-      } else {
-        dateStr = date.toLocaleDateString('es-ES', { month: '2-digit', day: 'numeric' });
-      }
-      return (
-        <li
-          key={m.id}
-          className="flex items-baseline w-full mb-2 pb-1 gap-3"
-          style={{ justifyContent: element.align }}
-        >
-          <span className="font-bold truncate">{m.name}</span>
-          <span className="font-bold">{dateStr}</span>
-        </li>
-      );
-    })}
+    {members?.map((m) => (
+      <li
+        key={m.id}
+        className="flex items-baseline w-full mb-2 pb-1 gap-3"
+        style={{ justifyContent: element.align }}
+      >
+        <span className="font-bold truncate">{m.name}</span>
+        <span className="font-bold">{formatShortDate(m.sobrietyDate)}</span>
+      </li>
+    ))}
   </ul>
 );
 

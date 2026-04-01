@@ -156,3 +156,20 @@ export const formatDisplayDate = (dateStr: string) => {
   }
   return `${dayName} ${year}`; // "15 de octubre 2023"
 };
+
+export const formatShortDate = (dateStr: string) => {
+  if (!dateStr) return '';
+  const parts = dateStr.split('-');
+  if (parts.length !== 3) return dateStr;
+
+  const year = parts[0];
+  const month = parts[1];
+  const day = parts[2].split('T')[0]; // Handle '15T00:00:00' format
+  const paddedDay = day.padStart(2, '0');
+  const paddedMonth = month.padStart(2, '0');
+
+  if (year === '0000') {
+    return `${paddedDay}/${paddedMonth}`; // "15/10"
+  }
+  return `${paddedDay}/${paddedMonth}/${year}`; // "15/10/2023"
+};
