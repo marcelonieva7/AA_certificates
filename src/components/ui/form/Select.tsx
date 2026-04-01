@@ -55,7 +55,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
         <BaseSelect.Positioner sideOffset={4} className="z-50">
           <BaseSelect.Popup
             className={cn(
-              'w-[var(--anchor-width)] rounded-lg shadow-lg bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-700',
+              'min-w-max w-auto rounded-lg shadow-lg bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-700',
               'outline-none py-1 z-50',
               'data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 transition-opacity duration-150'
             )}
