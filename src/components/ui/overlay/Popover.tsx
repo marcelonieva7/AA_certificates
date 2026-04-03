@@ -34,7 +34,7 @@ export const Popover: React.FC<PopoverProps> = ({
         {trigger}
       </BasePopover.Trigger>
       <BasePopover.Portal>
-        <BasePopover.Positioner side={side} sideOffset={sideOffset}>
+        <BasePopover.Positioner side={side} sideOffset={sideOffset} className="z-[10000]">
           <BasePopover.Popup
             className={cn(
               'rounded-lg bg-white dark:bg-slate-900 p-4 shadow-lg',

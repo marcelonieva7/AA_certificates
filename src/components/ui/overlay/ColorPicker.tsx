@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Slider } from '@base-ui/react/slider';
 
 import { cn } from '@/lib/utils';
@@ -44,32 +44,6 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
   
   const rgb = useMemo(() => hexToRgb(value) || { r: 0, g: 0, b: 0 }, [value]);
 
-  const handleRChange = useCallback((newValue: number[]) => {
-    const newColor = rgbToHex(newValue[0], rgb.g, rgb.b);
-    onChange(newColor);
-  }, [rgb.g, rgb.b, onChange]);
-
-  const handleGChange = useCallback((newValue: number[]) => {
-    const newColor = rgbToHex(rgb.r, newValue[0], rgb.b);
-    onChange(newColor);
-  }, [rgb.r, rgb.b, onChange]);
-
-  const handleBChange = useCallback((newValue: number[]) => {
-    const newColor = rgbToHex(rgb.r, rgb.g, newValue[0]);
-    onChange(newColor);
-  }, [rgb.r, rgb.g, onChange]);
-
-  const handleHexChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value;
-    if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
-      onChange(val);
-    }
-  }, [onChange]);
-
-  const handlePresetClick = useCallback((color: string) => {
-    onChange(color);
-  }, [onChange]);
-
   const content = (
     <div className="w-64 p-3 space-y-4">
       {label && <div className="text-sm font-medium text-slate-900 dark:text-white">{label}</div>}
@@ -84,8 +58,8 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
             <span className="text-xs text-slate-500 dark:text-slate-400 w-4">R</span>
             <Slider.Root
               className="relative flex items-center w-full h-5 select-none touch-none"
-              value={[rgb.r]}
-              onValueChange={handleRChange}
+              value={rgb.r}
+              onValueChange={(v) => onChange(rgbToHex(v ?? rgb.r, rgb.g, rgb.b))}
               min={0}
               max={255}
               step={1}
@@ -105,7 +79,7 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
               min={0}
               max={255}
               value={rgb.r}
-              onChange={(e) => handleRChange([Number(e.target.value)])}
+              onChange={(e) => onChange(rgbToHex(Number(e.target.value), rgb.g, rgb.b))}
               className="w-12 px-1 py-0.5 text-xs border border-slate-200 dark:border-slate-700 rounded dark:bg-slate-800 dark:text-white"
             />
           </div>
@@ -113,8 +87,8 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
             <span className="text-xs text-slate-500 dark:text-slate-400 w-4">G</span>
             <Slider.Root
               className="relative flex items-center w-full h-5 select-none touch-none"
-              value={[rgb.g]}
-              onValueChange={handleGChange}
+              value={rgb.g}
+              onValueChange={(v) => onChange(rgbToHex(rgb.r, v ?? rgb.g, rgb.b))}
               min={0}
               max={255}
               step={1}
@@ -134,7 +108,7 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
               min={0}
               max={255}
               value={rgb.g}
-              onChange={(e) => handleGChange([Number(e.target.value)])}
+              onChange={(e) => onChange(rgbToHex(rgb.r, Number(e.target.value), rgb.b))}
               className="w-12 px-1 py-0.5 text-xs border border-slate-200 dark:border-slate-700 rounded dark:bg-slate-800 dark:text-white"
             />
           </div>
@@ -142,8 +116,8 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
             <span className="text-xs text-slate-500 dark:text-slate-400 w-4">B</span>
             <Slider.Root
               className="relative flex items-center w-full h-5 select-none touch-none"
-              value={[rgb.b]}
-              onValueChange={handleBChange}
+              value={rgb.b}
+              onValueChange={(v) => onChange(rgbToHex(rgb.r, rgb.g, v ?? rgb.b))}
               min={0}
               max={255}
               step={1}
@@ -163,7 +137,7 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
               min={0}
               max={255}
               value={rgb.b}
-              onChange={(e) => handleBChange([Number(e.target.value)])}
+              onChange={(e) => onChange(rgbToHex(rgb.r, rgb.g, Number(e.target.value)))}
               className="w-12 px-1 py-0.5 text-xs border border-slate-200 dark:border-slate-700 rounded dark:bg-slate-800 dark:text-white"
             />
           </div>
@@ -175,7 +149,12 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
         <input
           type="text"
           value={value}
-          onChange={handleHexChange}
+          onChange={(e) => {
+            const val = e.target.value;
+            if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+              onChange(val);
+            }
+          }}
           className="w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
           placeholder="#000000"
         />
@@ -187,7 +166,7 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
           {predefinedColors.map((color) => (
             <button
               key={color}
-              onClick={() => handlePresetClick(color)}
+              onClick={() => onChange(color)}
               className={cn(
                 'w-6 h-6 rounded-md border border-slate-200 dark:border-slate-700 transition-transform hover:scale-110',
                 value === color && 'ring-2 ring-blue-500 ring-offset-1'
@@ -205,19 +184,28 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
       open={open}
       onOpenChange={setOpen}
       trigger={
-        <button
+        <div
+          role="button"
+          tabIndex={0}
           className={cn(
             'flex items-center gap-2 px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg',
             'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors',
+            'cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50',
             className
           )}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setOpen(true);
+            }
+          }}
         >
           <div
             className="w-5 h-5 rounded border border-slate-200 dark:border-slate-700"
             style={{ backgroundColor: value }}
           />
           <span className="text-sm text-slate-700 dark:text-slate-300 font-mono">{value}</span>
-        </button>
+        </div>
       }
       content={content}
     />
