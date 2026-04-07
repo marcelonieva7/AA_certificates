@@ -304,18 +304,26 @@ src/
 
 **Branch:** `feat/domain-components`
 
-| # | Tarea | Dependencias |
-|---|-------|--------------|
-| 8.1 | Crear `MemberCard` | Fase 5 (5.1, 5.2, 5.3) |
-| 8.2 | Crear `AnniversaryBadge` | Fase 5 (5.2) |
-| 8.3 | Crear `MemberFilterBar` | Fase 2 |
-| 8.4 | Migrar Members.tsx | 8.1, 8.3 |
-| 8.5 | Crear `MonthPicker` | Fase 1 |
-| 8.6 | Crear `AnniversaryList` | 8.1 |
-| 8.7 | Migrar Flyers Sidebar | 8.5, 8.6 |
-| 8.8 | Crear `StatsCard` | Fase 5 (5.1, 5.5) |
-| 8.9 | Migrar Dashboard | 8.8 |
-| 8.10 | Crear barrel exports finales | Todas las fases |
+| # | Tarea | Dependencias | Estado |
+|---|-------|--------------|--------|
+| 8.1 | Crear `MemberCard` | Fase 5 (5.1, 5.2, 5.3) | ✅ |
+| 8.2 | Crear `AnniversaryBadge` | Fase 5 (5.2) | ✅ |
+| 8.3 | Crear `MemberFilterBar` | Fase 2 | ✅ |
+| 8.4 | Migrar Members.tsx | 8.1, 8.3 | ✅ |
+| 8.5 | Crear `MonthPicker` | Fase 1 | ✅ |
+| 8.6 | Crear `AnniversaryList` | 8.1 | ✅ |
+| 8.7 | Migrar Flyers Sidebar | 8.5, 8.6 | ⚠️ Cancelado |
+| 8.8 | Crear `StatsCard` | Fase 5 (5.1, 5.5) | ✅ |
+| 8.9 | Migrar Dashboard | 8.8 | ✅ |
+| 8.10 | Crear barrel exports finales | Todas las fases | ✅ |
+
+> **Fase 8 completada:** 2026-04-03
+> - MemberCard, AnniversaryBadge, MemberFilterBar, MonthPicker, AnniversaryList, StatsCard creados
+> - Members.tsx migrado a usar MemberFilterBar + StatsCard
+> - Dashboard.tsx migrado a usar StatsCard
+> - Flyers migration cancelada (complejidad de paginación)
+> - Verificado con typecheck, lint y browser automation
+> - Documentación en `docs/plans/phases/Phase_08_Domain_Components.md`
 
 ---
 
@@ -345,7 +353,7 @@ src/
 | **Fase 5** | Data Display + Layout (Card, Badge, Container) + Overlay Usage | 21 | ✅ |
 | **Fase 6** | PreviewCanvas, ZoomControls + Drawer (reorganización vista) | 10 | ✅ |
 | **Fase 7** | Editor de plantillas + ColorPicker | 16 | ✅ |
-| **Fase 8** | MemberCard, MonthPicker, StatsCard | 10 | ⏳ |
+| **Fase 8** | MemberCard, MonthPicker, StatsCard | 10 | ✅ |
 | **TOTAL** | | **107** | |
 
 ---

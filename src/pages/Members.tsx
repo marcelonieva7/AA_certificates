@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect } from 'react';
 import { useLocation, useNavigate, type Location } from 'react-router-dom';
 
-import { Card } from '@/components/ui/data-display';
+import { StatsCard } from '@/components/features/dashboard';
+import { MembersFilter } from '@/components/members/MembersFilter';
 import { MemberCalendar } from '@/components/members/MemberCalendar';
 import { MemberList } from '@/components/members/MemberList';
 import { MemberSave } from '@/components/members/MemberSave';
-import { MembersFilter } from '@/components/members/MembersFilter';
 import { useFilteredMembers } from '@/hooks/members/useFilteredMembers';
 import { useMembers } from '@/hooks/members/useMembers';
 import { useMembersFilters } from '@/hooks/members/useMembersFilters';
@@ -91,21 +91,18 @@ const Members: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-2">
-                <Card padding="sm" className="flex items-center gap-4">
-                    <div className="p-3 bg-blue-50 dark:bg-blue-900/20 text-primary rounded-lg shrink-0">
-                        <span className="material-symbols-outlined">group</span>
-                    </div>
-                    <div>
-                        <p className="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">Total Miembros</p>
-                        <p className="text-2xl font-bold text-slate-900 dark:text-white">{members.length}</p>
-                    </div>
-                </Card>
+                <StatsCard
+                    icon={<span className="material-symbols-outlined">group</span>}
+                    className='flex gap-2 items-center p-4'
+                    label="Total Miembros"
+                    value={members.length}
+                />
             </div>
 
             <MembersFilter
+                members={members}
                 filters={filters}
                 filtersActions={filtersActions}
-                members={members}
             />
 
             <MemberList

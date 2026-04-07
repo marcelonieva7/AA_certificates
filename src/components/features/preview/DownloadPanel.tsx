@@ -16,7 +16,7 @@ interface DownloadPanelProps {
   fileName?: string;
   className?: string;
   disabled?: boolean;
-  onDownload?: () => Promise<void>;
+  onDownload?: (format: DownloadFormat) => Promise<void>;
 }
 
 export const DownloadPanel: React.FC<DownloadPanelProps> = ({
@@ -36,7 +36,7 @@ export const DownloadPanel: React.FC<DownloadPanelProps> = ({
     if (onDownload) {
       setIsDownloading(true);
       try {
-        await onDownload();
+        await onDownload(downloadFormat);
       } catch (error) {
         console.error('Download failed', error);
         toast.error('Hubo un error al generar la descarga.');

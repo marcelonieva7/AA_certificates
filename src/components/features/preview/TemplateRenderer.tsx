@@ -82,7 +82,7 @@ const FlyerListContent: React.FC<{
         className="flex items-baseline w-full mb-2 pb-1 gap-3"
         style={{ justifyContent: element.align }}
       >
-        <span className="font-bold truncate">{m.name}</span>
+        <span className="font-bold">{m.name}</span>
         <span className="font-bold">{formatShortDate(m.sobrietyDate)}</span>
       </li>
     ))}
